@@ -1,0 +1,56 @@
+{
+  "seed": 101,
+  "capacity": 62,
+  "requirements": [
+    {
+      "effort": 19,
+      "satisfaction": 5,
+      "risk": 6
+    },
+    {
+      "effort": 7,
+      "satisfaction": 4,
+      "risk": 4
+    },
+    {
+      "effort": 18,
+      "satisfaction": 8,
+      "risk": 6
+    },
+    {
+      "effort": 12,
+      "satisfaction": 5,
+      "risk": 4
+    },
+    {
+      "effort": 15,
+      "satisfaction": 3,
+      "risk": 1
+    },
+    {
+      "effort": 2,
+      "satisfaction": 8,
+      "risk": 10
+    },
+    {
+      "effort": 17,
+      "satisfaction": 6,
+      "risk": 5
+    },
+    {
+      "effort": 7,
+      "satisfaction": 8,
+      "risk": 8
+    },
+    {
+      "effort": 20,
+      "satisfaction": 4,
+      "risk": 5
+    },
+    {
+      "effort": 8,
+      "satisfaction": 7,
+      "risk": 6
+    }
+  ]
+}

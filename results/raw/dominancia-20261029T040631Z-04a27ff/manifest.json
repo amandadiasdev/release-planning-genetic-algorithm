@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "execution_id": "dominancia-20261029T040631Z-04a27ff",
+  "status": "complete",
+  "command": "python -m knapsack_ga.experiment configs/dominancia.json",
+  "git": {
+    "commit": "04a27ffbad84a260eccebe711738c2bf15adec01",
+    "branch": "feat/issue-51-reproducao",
+    "dirty": false
+  },
+  "started_at": "2026-10-29T01:06:31-03:00",
+  "finished_at": "2026-10-29T01:08:54-03:00",
+  "duration_seconds": 142.57080164000035,
+  "environment": {
+    "python": "3.13.16",
+    "implementation": "CPython",
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+    "cpu_count": 8,
+    "packages": {
+      "knapsack-ga": "0.1.0",
+      "matplotlib": "3.11.2"
+    },
+    "lock_sha256": "ad4b09dd6dce48de13c98f063e82d0f83f21d27183586c113dce6a93764996e0"
+  },
+  "config": {
+    "file": "configs/dominancia.json",
+    "sha256": "537681e2bae62c69353e3086a29e40c475cada491d040e077c56e5f2e0e8b8af"
+  },
+  "instance_sets": [
+    {
+      "name": "base-pequenas",
+      "file": "instances/base-pequenas.jsonl",
+      "sha256": "44e5d1adffb7e69c8b4f51f6f4bb7fe38be3468d656322b1351734d879c7987c",
+      "instances": 9
+    }
+  ],
+  "seeds": {
+    "rule": "100 * semente_da_instancia + k (Q56)",
+    "per_instance": 10
+  },
+  "counts": {
+    "runs": 90,
+    "references": 9
+  },
+  "outputs": {
+    "config.json": "537681e2bae62c69353e3086a29e40c475cada491d040e077c56e5f2e0e8b8af",
+    "runs.csv": "7ff2319ba4c17554f5aeb8188771bda5a2742e88d2d89f9dff2cede34fc7b4df",
+    "fronts.jsonl": "5194e4feb56e2568d7ba4b865882e68e19141a3ef0d9951a4ca3221a70fa7db8",
+    "references.jsonl": "c5027e8f1f14e0228f4c36f8f9da89e050ad4241e8848206d67797f1a37e5b39"
+  }
+}

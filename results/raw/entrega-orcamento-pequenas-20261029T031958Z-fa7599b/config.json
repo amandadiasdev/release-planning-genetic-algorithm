@@ -1,0 +1,25 @@
+{
+  "name": "entrega-orcamento-pequenas",
+  "description": "Entrega com o orçamento da Q85, n ≤ 20: a parametrização da [02] (Q19, Q62), com GA e busca aleatória de mesmo orçamento.",
+  "instance_sets": [
+    {
+      "name": "entrega-pequenas",
+      "file": "instances/entrega-pequenas.jsonl",
+      "sizes": [
+        10,
+        15,
+        20
+      ],
+      "per_size": 3,
+      "seed_offset": 0,
+      "generator": {}
+    }
+  ],
+  "seeds": 10,
+  "algorithms": [
+    "ga",
+    "random"
+  ],
+  "references": true,
+  "ga": {}
+}

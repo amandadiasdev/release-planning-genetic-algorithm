@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "raw_folder": "results/raw/cenarios-20261029T051446Z-a106167",
+  "inputs": {
+    "results/raw/cenarios-20261029T051446Z-a106167/manifest.json": "84e84c33b2384c7b8cdfdbef4bfa95256b1cb0a0a07c4d2c3ed5a8828d1087d3",
+    "results/raw/cenarios-20261029T051446Z-a106167/config.json": "ef02237e06f4b254a868d02082bba78aebb46197d28c58d6a89c2ced21a8a510",
+    "results/raw/cenarios-20261029T051446Z-a106167/runs.csv": "684f41dbe79e255f02bbf67aabbe2949480f599eb26ee1cb122aaebb9d079172",
+    "results/raw/cenarios-20261029T051446Z-a106167/fronts.jsonl": "81ceef3f24cda8279afa08cd8a6ad8104f41674cc38a60865a5e1e3ec2c7ba81",
+    "results/raw/cenarios-20261029T051446Z-a106167/references.jsonl": "3a6aec5d38c646c3eb9412c4ab6405045184724c434eedb85aecd875d4c596bc",
+    "instances/cenarios-horas30.jsonl": "14286075484dffdf2e4d53e3413fbc083b5558ae800c0ee6426bafbeb9f05f05",
+    "instances/cenarios-horas50.jsonl": "e54785aba6882333d520eb53c461d5de44a731c5db56eee54ccd50bbb7731c09",
+    "instances/cenarios-horas70.jsonl": "fa8eb28174ecdacbb5c245e58441a6d7c2abdb1a32908b3f55325bec594d552d",
+    "instances/cenarios-ligacao1.jsonl": "3e20d5cce1f993a9b07f7eead97b898efeb6dba1db9d66e777a946b78a7720a4",
+    "instances/cenarios-ligacao4.jsonl": "ac3f2aee919c010288ed741f724c60cb1f2723c04326dc52bfdef59db54c182b"
+  },
+  "git": {
+    "commit": "7bbe1385cec94faf2a0a7d8624b3178af87ac9d8",
+    "branch": "feat/issue-49-cenarios",
+    "dirty": true
+  },
+  "created_at": "2026-10-29T02:34:19.738377-03:00",
+  "outputs": {
+    "analysis.csv": "70f8703bf54ba58d9b03ee1b2b12a5d1a1c0f48cbbbfb09e65fb1b72faf04265",
+    "summary.csv": "1aa17bc342694e860b4442b09710879b8bcaf0872901392350ec2d83e6e7d6ad",
+    "summary.md": "967be6ff9d393b87210476eee39a73a347fb3f5abd8b283140753be676399db9",
+    "paired.csv": "582348a235fb7767647d7291e179079f57de21b7644bfa68636c37d8bb0a7d43",
+    "references_summary.csv": "a1f52af64ae6ff19435b1ebc57413be1a8daac145fc269a3a6195f7ae448fdf0",
+    "figures/cenarios.png": "f3e937f91d2bd31ffd18b5bdd0c8e1ba6e57adcf8f1c2a7ea38db08c6353aa05"
+  }
+}

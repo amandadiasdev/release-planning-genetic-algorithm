@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "execution_id": "sensibilidade-n10-20261029T012248Z-77e2820",
+  "status": "complete",
+  "command": "python -m knapsack_ga.experiment configs/sensibilidade-n10.json",
+  "git": {
+    "commit": "77e2820a618efb2df1af7c8ade75f3d7ea4fb6a3",
+    "branch": "feat/issue-48-sensibilidade",
+    "dirty": false
+  },
+  "started_at": "2026-10-28T22:22:48-03:00",
+  "finished_at": "2026-10-28T22:27:18-03:00",
+  "duration_seconds": 270.55716230001417,
+  "environment": {
+    "python": "3.13.15",
+    "implementation": "CPython",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+    "cpu_count": 12,
+    "packages": {
+      "knapsack-ga": "0.1.0",
+      "matplotlib": "3.11.2"
+    },
+    "lock_sha256": "b1e8c3ec63d90a0cf4aaa56d63f5746ae951e042f3eb793949d6b22f48dd59fb"
+  },
+  "config": {
+    "file": "configs/sensibilidade-n10.json",
+    "sha256": "c4f16e0f7e97ceefbaa641335d0d71ad9aa3e604b372c99b0faa7d7c449528fb"
+  },
+  "instance_sets": [
+    {
+      "name": "calibracao-n10",
+      "file": "instances/calibracao-n10.jsonl",
+      "sha256": "2750d55906e7a1c4f2238848bff1d92a24329e6995361ed397950be59ff83f00",
+      "instances": 3
+    }
+  ],
+  "seeds": {
+    "rule": "100 * semente_da_instancia + k (Q56)",
+    "per_instance": 10
+  },
+  "counts": {
+    "runs": 540,
+    "references": 3
+  },
+  "outputs": {
+    "config.json": "c4f16e0f7e97ceefbaa641335d0d71ad9aa3e604b372c99b0faa7d7c449528fb",
+    "runs.csv": "e772f06f0af8ff8c0fa45ab4c3865b1188b15d577276b34a95b348c34c1060b9",
+    "fronts.jsonl": "be4a6606342befb4953d1636a0a7702be656e4de19febe9a59aed5609f2a4be5",
+    "references.jsonl": "50c0336f0340434530fd961e717f1e4b9c8c6cbebff02a459221706cc6f71b85"
+  }
+}

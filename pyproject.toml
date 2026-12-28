@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "knapsack-ga"
+version = "0.1.0"
+description = "Algoritmo Genético com dominância de Pareto para a Mochila 0/1 multiobjetivo, no planejamento da próxima versão de um software."
+readme = "README.md"
+requires-python = ">=3.12"
+# matplotlib: usado apenas para desenhar os gráficos dos experimentos.
+dependencies = ["matplotlib>=3.11,<4"]
+
+[dependency-groups]
+dev = [
+    "black>=26.10,<27",
+    "complexipy>=8.0,<9",
+    "pytest>=9.1,<10",
+    "ruff>=0.17,<0.18",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 88
+target-version = ["py312"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+src = ["src", "tests", "experiments", "app"]
+
+[tool.ruff.lint]
+# E/F: erros básicos, I: ordem dos imports, N: nomes (PEP 8),
+# D: docstrings, B: bugs comuns, UP: sintaxe moderna, C90: complexidade.
+select = ["E", "F", "I", "N", "D", "B", "UP", "C90"]
+
+[tool.ruff.lint.isort]
+# Declarado explicitamente para não depender do caminho da pasta do projeto.
+known-first-party = [
+    "api",
+    "compare_dominance",
+    "compare_with_exact",
+    "knapsack_ga",
+    "make_report",
+    "random_search",
+    "results_io",
+    "server",
+    "settings",
+    "verify_base",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.complexipy]
+paths = ["src", "tests", "experiments", "app"]
+max-complexity-allowed = 10
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Os testes dos scripts importam os módulos de experiments/ e app/ pelo nome.
+pythonpath = ["experiments", "app"]

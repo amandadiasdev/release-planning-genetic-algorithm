@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "raw_folder": "results/raw/entrega-vencedores-20261029T033339Z-0d3b56c",
+  "inputs": {
+    "results/raw/entrega-vencedores-20261029T033339Z-0d3b56c/manifest.json": "2cd8c330ae127e97f304ffc8c8c9b27727b84fc44f16cdf660bae1c5d57acaa9",
+    "results/raw/entrega-vencedores-20261029T033339Z-0d3b56c/config.json": "57093aa5d701521fa8d89386266f88434be1da5ec2357212b7a196212debeae4",
+    "results/raw/entrega-vencedores-20261029T033339Z-0d3b56c/runs.csv": "66c7bea3aa5fe724d57570ab76808c515b22915bb196fb2e71fd1498200dc273",
+    "results/raw/entrega-vencedores-20261029T033339Z-0d3b56c/fronts.jsonl": "019bafba1f1b4ea632e20f833ede293403eaf27a222a88fe5dbd58ac23d09281",
+    "results/raw/entrega-vencedores-20261029T033339Z-0d3b56c/references.jsonl": "9d7736e65f950e4a787ebb66955766ab40514c21e6d297c4c5028c630634eccd",
+    "instances/entrega-pequenas.jsonl": "fc35cecae23b06ff6fd1217a9eb21335ddb47a45de954b73c044166ee9f93ab7",
+    "instances/entrega-grandes.jsonl": "9ef9b17027a3e01971a30bd9866c765f8190f20a254eaa826e082abfa0bd5c60"
+  },
+  "git": {
+    "commit": "0d3b56cef3303cbfa216a91232f6791f7367c1ed",
+    "branch": "feat/issue-77-vencedores",
+    "dirty": false
+  },
+  "created_at": "2026-10-29T00:47:43.701688-03:00",
+  "outputs": {
+    "analysis.csv": "21f67684be2e11a07b075d8fba04404a358720323f2e00a01a2703acba366717",
+    "summary.csv": "379669b856a4d8e6a657925fd108edcf6ffb45ceb6766500b9c385d7f7148411",
+    "summary.md": "336ae3aefdc774994aef8caa33096cc397f0547d4d0437de9da4020d888da739",
+    "paired.csv": "167a003077d8241d32d6e02be377acca66bcab8d30e7785f298fc7ef82867684",
+    "figures/sensibilidade_mutation_chance.png": "e29579797c142a31fe7a9a779674ed81e0153ce5c30e2168ccc9d57e7bcaf077",
+    "figures/sensibilidade_crossover_rate.png": "f57e06ed92d550e3967a783c776314e3b9986f48c7f401d91f9388ec17330dca",
+    "figures/sensibilidade_population_size.png": "0c0ba19c5b3bf73ba169d3e9ad5f858cce034ed41f915b7acec759adff9ac68b"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "name": "entrega-vencedores",
+  "description": "As três variações que venceram o gatilho da #48 (Q78), nas 18 instâncias da entrega, contra a base de 20.100 avaliações.",
+  "instance_sets": [
+    {
+      "name": "entrega-pequenas",
+      "file": "instances/entrega-pequenas.jsonl",
+      "sizes": [
+        10,
+        15,
+        20
+      ],
+      "per_size": 3,
+      "seed_offset": 0,
+      "generator": {}
+    },
+    {
+      "name": "entrega-grandes",
+      "file": "instances/entrega-grandes.jsonl",
+      "sizes": [
+        50,
+        100,
+        200
+      ],
+      "per_size": 3,
+      "seed_offset": 0,
+      "generator": {}
+    }
+  ],
+  "seeds": 10,
+  "algorithms": [
+    "ga"
+  ],
+  "references": true,
+  "ga": {
+    "generations": 2000,
+    "max_evaluations": 20100
+  },
+  "variations": {
+    "mutation_chance": [
+      0.9
+    ],
+    "crossover_rate": [
+      0.6
+    ],
+    "population_size": [
+      50
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "base-n10",
+  "description": "Reproduz a entrega com sementes e orçamento originais (Q81).",
+  "instance_sets": [
+    {
+      "name": "base-n10",
+      "file": "instances/base-n10.jsonl",
+      "sizes": [
+        10
+      ],
+      "per_size": 3,
+      "seed_offset": 0,
+      "generator": {}
+    }
+  ],
+  "seeds": 10,
+  "algorithms": [
+    "ga",
+    "random"
+  ],
+  "references": true,
+  "ga": {}
+}

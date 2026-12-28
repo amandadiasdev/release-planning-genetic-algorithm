@@ -1,0 +1,256 @@
+{
+  "seed": 502,
+  "capacity": 247,
+  "requirements": [
+    {
+      "effort": 17,
+      "satisfaction": 2,
+      "risk": 1
+    },
+    {
+      "effort": 12,
+      "satisfaction": 1,
+      "risk": 1
+    },
+    {
+      "effort": 6,
+      "satisfaction": 5,
+      "risk": 5
+    },
+    {
+      "effort": 12,
+      "satisfaction": 2,
+      "risk": 1
+    },
+    {
+      "effort": 6,
+      "satisfaction": 1,
+      "risk": 2
+    },
+    {
+      "effort": 14,
+      "satisfaction": 6,
+      "risk": 5
+    },
+    {
+      "effort": 2,
+      "satisfaction": 10,
+      "risk": 10
+    },
+    {
+      "effort": 13,
+      "satisfaction": 8,
+      "risk": 6
+    },
+    {
+      "effort": 17,
+      "satisfaction": 2,
+      "risk": 2
+    },
+    {
+      "effort": 3,
+      "satisfaction": 4,
+      "risk": 2
+    },
+    {
+      "effort": 8,
+      "satisfaction": 4,
+      "risk": 2
+    },
+    {
+      "effort": 11,
+      "satisfaction": 6,
+      "risk": 4
+    },
+    {
+      "effort": 7,
+      "satisfaction": 6,
+      "risk": 8
+    },
+    {
+      "effort": 4,
+      "satisfaction": 2,
+      "risk": 1
+    },
+    {
+      "effort": 11,
+      "satisfaction": 9,
+      "risk": 7
+    },
+    {
+      "effort": 18,
+      "satisfaction": 1,
+      "risk": 1
+    },
+    {
+      "effort": 8,
+      "satisfaction": 6,
+      "risk": 8
+    },
+    {
+      "effort": 8,
+      "satisfaction": 3,
+      "risk": 3
+    },
+    {
+      "effort": 19,
+      "satisfaction": 2,
+      "risk": 4
+    },
+    {
+      "effort": 3,
+      "satisfaction": 6,
+      "risk": 7
+    },
+    {
+      "effort": 2,
+      "satisfaction": 1,
+      "risk": 2
+    },
+    {
+      "effort": 3,
+      "satisfaction": 7,
+      "risk": 8
+    },
+    {
+      "effort": 3,
+      "satisfaction": 7,
+      "risk": 8
+    },
+    {
+      "effort": 20,
+      "satisfaction": 1,
+      "risk": 1
+    },
+    {
+      "effort": 6,
+      "satisfaction": 6,
+      "risk": 7
+    },
+    {
+      "effort": 7,
+      "satisfaction": 2,
+      "risk": 1
+    },
+    {
+      "effort": 17,
+      "satisfaction": 8,
+      "risk": 8
+    },
+    {
+      "effort": 2,
+      "satisfaction": 3,
+      "risk": 5
+    },
+    {
+      "effort": 19,
+      "satisfaction": 4,
+      "risk": 2
+    },
+    {
+      "effort": 2,
+      "satisfaction": 8,
+      "risk": 9
+    },
+    {
+      "effort": 15,
+      "satisfaction": 3,
+      "risk": 3
+    },
+    {
+      "effort": 4,
+      "satisfaction": 10,
+      "risk": 10
+    },
+    {
+      "effort": 8,
+      "satisfaction": 6,
+      "risk": 4
+    },
+    {
+      "effort": 5,
+      "satisfaction": 8,
+      "risk": 10
+    },
+    {
+      "effort": 17,
+      "satisfaction": 5,
+      "risk": 6
+    },
+    {
+      "effort": 8,
+      "satisfaction": 5,
+      "risk": 3
+    },
+    {
+      "effort": 1,
+      "satisfaction": 3,
+      "risk": 2
+    },
+    {
+      "effort": 6,
+      "satisfaction": 1,
+      "risk": 2
+    },
+    {
+      "effort": 2,
+      "satisfaction": 2,
+      "risk": 1
+    },
+    {
+      "effort": 5,
+      "satisfaction": 3,
+      "risk": 3
+    },
+    {
+      "effort": 18,
+      "satisfaction": 9,
+      "risk": 8
+    },
+    {
+      "effort": 9,
+      "satisfaction": 3,
+      "risk": 5
+    },
+    {
+      "effort": 18,
+      "satisfaction": 3,
+      "risk": 5
+    },
+    {
+      "effort": 19,
+      "satisfaction": 3,
+      "risk": 2
+    },
+    {
+      "effort": 4,
+      "satisfaction": 2,
+      "risk": 4
+    },
+    {
+      "effort": 9,
+      "satisfaction": 3,
+      "risk": 3
+    },
+    {
+      "effort": 13,
+      "satisfaction": 4,
+      "risk": 4
+    },
+    {
+      "effort": 20,
+      "satisfaction": 9,
+      "risk": 8
+    },
+    {
+      "effort": 16,
+      "satisfaction": 10,
+      "risk": 9
+    },
+    {
+      "effort": 18,
+      "satisfaction": 10,
+      "risk": 10
+    }
+  ]
+}

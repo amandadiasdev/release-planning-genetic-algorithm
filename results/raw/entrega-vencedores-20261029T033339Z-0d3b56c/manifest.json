@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "execution_id": "entrega-vencedores-20261029T033339Z-0d3b56c",
+  "status": "complete",
+  "command": "python -m knapsack_ga.experiment configs/entrega-vencedores.json",
+  "git": {
+    "commit": "0d3b56cef3303cbfa216a91232f6791f7367c1ed",
+    "branch": "feat/issue-77-vencedores",
+    "dirty": false
+  },
+  "started_at": "2026-10-29T00:33:39-03:00",
+  "finished_at": "2026-10-29T00:45:06-03:00",
+  "duration_seconds": 686.2316961000033,
+  "environment": {
+    "python": "3.13.15",
+    "implementation": "CPython",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+    "cpu_count": 12,
+    "packages": {
+      "knapsack-ga": "0.1.0",
+      "matplotlib": "3.11.2"
+    },
+    "lock_sha256": "b1e8c3ec63d90a0cf4aaa56d63f5746ae951e042f3eb793949d6b22f48dd59fb"
+  },
+  "config": {
+    "file": "configs/entrega-vencedores.json",
+    "sha256": "57093aa5d701521fa8d89386266f88434be1da5ec2357212b7a196212debeae4"
+  },
+  "instance_sets": [
+    {
+      "name": "entrega-pequenas",
+      "file": "instances/entrega-pequenas.jsonl",
+      "sha256": "fc35cecae23b06ff6fd1217a9eb21335ddb47a45de954b73c044166ee9f93ab7",
+      "instances": 9
+    },
+    {
+      "name": "entrega-grandes",
+      "file": "instances/entrega-grandes.jsonl",
+      "sha256": "9ef9b17027a3e01971a30bd9866c765f8190f20a254eaa826e082abfa0bd5c60",
+      "instances": 9
+    }
+  ],
+  "seeds": {
+    "rule": "100 * semente_da_instancia + k (Q56)",
+    "per_instance": 10
+  },
+  "counts": {
+    "runs": 720,
+    "references": 18
+  },
+  "outputs": {
+    "config.json": "57093aa5d701521fa8d89386266f88434be1da5ec2357212b7a196212debeae4",
+    "runs.csv": "66c7bea3aa5fe724d57570ab76808c515b22915bb196fb2e71fd1498200dc273",
+    "fronts.jsonl": "019bafba1f1b4ea632e20f833ede293403eaf27a222a88fe5dbd58ac23d09281",
+    "references.jsonl": "9d7736e65f950e4a787ebb66955766ab40514c21e6d297c4c5028c630634eccd"
+  }
+}

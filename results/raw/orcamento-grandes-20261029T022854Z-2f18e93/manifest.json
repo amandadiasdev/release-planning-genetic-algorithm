@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "execution_id": "orcamento-grandes-20261029T022854Z-2f18e93",
+  "status": "complete",
+  "command": "python -m knapsack_ga.experiment configs/orcamento-grandes.json",
+  "git": {
+    "commit": "2f18e93ad6aac70f273d19fa65d57c3a480fbf89",
+    "branch": "feat/issue-58-orcamento-grandes",
+    "dirty": false
+  },
+  "started_at": "2026-10-28T23:28:54-03:00",
+  "finished_at": "2026-10-28T23:49:06-03:00",
+  "duration_seconds": 1211.7184276999906,
+  "environment": {
+    "python": "3.13.15",
+    "implementation": "CPython",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+    "cpu_count": 12,
+    "packages": {
+      "knapsack-ga": "0.1.0",
+      "matplotlib": "3.11.2"
+    },
+    "lock_sha256": "b1e8c3ec63d90a0cf4aaa56d63f5746ae951e042f3eb793949d6b22f48dd59fb"
+  },
+  "config": {
+    "file": "configs/orcamento-grandes.json",
+    "sha256": "50486622de90117383bb047aa7af5bae0be36563eff0fa4c408fe7541224adfb"
+  },
+  "instance_sets": [
+    {
+      "name": "calibracao-grandes-200",
+      "file": "instances/calibracao-grandes-200.jsonl",
+      "sha256": "65e0d8fcda21a1d7bfd27fdfc922668fcfbd5ddba42afac256d7260c968777d7",
+      "instances": 9
+    }
+  ],
+  "seeds": {
+    "rule": "100 * semente_da_instancia + k (Q56)",
+    "per_instance": 10
+  },
+  "counts": {
+    "runs": 180,
+    "references": 9
+  },
+  "outputs": {
+    "config.json": "50486622de90117383bb047aa7af5bae0be36563eff0fa4c408fe7541224adfb",
+    "runs.csv": "d8da793f06f6beae2b131ddecca6b146c2afbff9566d1fac4e022a3dc2e0b404",
+    "fronts.jsonl": "bc9a97bbce85ff87ba5fc40670b4a81598e49eb9713ec9f3202130fda8dd4a42",
+    "references.jsonl": "9de64fe5bd60361ad2d53f52abef04925529cd2a2bfdcb08771b9aeb9b3b835b"
+  }
+}

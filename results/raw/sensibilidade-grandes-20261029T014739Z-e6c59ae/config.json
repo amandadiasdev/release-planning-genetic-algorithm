@@ -1,0 +1,63 @@
+{
+  "name": "sensibilidade-grandes",
+  "description": "Sensibilidade do GA nas instâncias de calibração (Q78): quanto a taxa de acerto muda com cada parâmetro (P6), com o orçamento (P7), com a parada antecipada (P8) e com reparo ou penalidade (P9)?",
+  "instance_sets": [
+    {
+      "name": "calibracao-grandes",
+      "file": "instances/calibracao-grandes.jsonl",
+      "sizes": [
+        50,
+        100
+      ],
+      "per_size": 3,
+      "seed_offset": 5000,
+      "generator": {}
+    }
+  ],
+  "seeds": 10,
+  "algorithms": [
+    "ga"
+  ],
+  "references": true,
+  "ga": {
+    "generations": 2000,
+    "max_evaluations": 20100
+  },
+  "variations": {
+    "crossover_rate": [
+      0.6,
+      0.8
+    ],
+    "mutation_chance": [
+      0.1,
+      0.9
+    ],
+    "tournament_size": [
+      3,
+      5
+    ],
+    "population_size": [
+      50,
+      200
+    ],
+    "max_evaluations": [
+      5100,
+      50100
+    ],
+    "stagnation": [
+      25,
+      50
+    ],
+    "penalty": [
+      1.0,
+      10.0
+    ],
+    "bound_gap": [
+      0.05,
+      0.1
+    ],
+    "evaluations_per_requirement": [
+      1000
+    ]
+  }
+}

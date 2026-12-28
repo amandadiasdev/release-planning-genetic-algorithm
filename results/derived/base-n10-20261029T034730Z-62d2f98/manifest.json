@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "raw_folder": "results/raw/base-n10-20261029T034730Z-62d2f98",
+  "inputs": {
+    "results/raw/base-n10-20261029T034730Z-62d2f98/manifest.json": "86df36b7a23a7e9a46ac58b5c8e1c83c9d0702dea413f670413084d4e383d85d",
+    "results/raw/base-n10-20261029T034730Z-62d2f98/config.json": "41153611a949c42b947c3931f4d40bd7a48fdfe77865799d0b6a1e0c47968f1c",
+    "results/raw/base-n10-20261029T034730Z-62d2f98/runs.csv": "d0956f9246cccc5ee783b5c4e468186774220df1d29c639129f78eb588844baf",
+    "results/raw/base-n10-20261029T034730Z-62d2f98/fronts.jsonl": "84fb79b929bb3ce7f3b36084efd368d7c7cebd9838590f8a40ee50158767776c",
+    "results/raw/base-n10-20261029T034730Z-62d2f98/references.jsonl": "51c7a5423080a04ea8a4f60d061f0bd3d36f255e2fc865c09fe4c11bc87b525f",
+    "instances/base-n10.jsonl": "fb7aa2a71d18c271d0f28243e6effc8fe81b70eccac30c3d1b689588a396e3c7"
+  },
+  "git": {
+    "commit": "62d2f985f965e04993b687135e1de9f034ee4b08",
+    "branch": "feat/issue-51-reproducao",
+    "dirty": false
+  },
+  "created_at": "2026-10-29T00:48:14.160593-03:00",
+  "outputs": {
+    "analysis.csv": "1114a4556f231eec129017f2357ab1a2288996780847545b14d9fc27fb58e1ba",
+    "summary.csv": "f256a8ef25e4a9841228914823f77bec6b8530cb9e780abd067afe9032f6468b",
+    "summary.md": "54bb4b49d4b6c4918d8bb8038be7d8d56b67fddf7c1e0ca6cba2415f0de8f20b",
+    "paired.csv": "582348a235fb7767647d7291e179079f57de21b7644bfa68636c37d8bb0a7d43"
+  }
+}

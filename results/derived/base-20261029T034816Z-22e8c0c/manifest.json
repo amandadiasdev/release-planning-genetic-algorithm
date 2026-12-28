@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "raw_folder": "results/raw/base-20261029T034816Z-22e8c0c",
+  "inputs": {
+    "results/raw/base-20261029T034816Z-22e8c0c/manifest.json": "7418e3d5d5a9f4ae12c632d3a5439bb41a18822cc7ced07a41acae3b835cd029",
+    "results/raw/base-20261029T034816Z-22e8c0c/config.json": "529c3437dc3bd14dbb55195d6246539ea533fab8b6750d42d0305e6ba6e7eafb",
+    "results/raw/base-20261029T034816Z-22e8c0c/runs.csv": "63fda0c01b5d8e76f2da079a8a073bc73a881dab8fbd2d24faeb4bf2108da856",
+    "results/raw/base-20261029T034816Z-22e8c0c/fronts.jsonl": "24a95c69590f53769979b5fb2d392aa9e3842e77d11fb7c7227415c7289818a6",
+    "results/raw/base-20261029T034816Z-22e8c0c/references.jsonl": "f63db8289f80c6dd6d45c7610e048de9b8696091f6fdd23c0f3b9cce25c836c3",
+    "instances/base.jsonl": "69c40642024b1445705f682f452f07fdd308bdddc8bac7c73dfa65e0021d146b"
+  },
+  "git": {
+    "commit": "023e890412a1fda7d04f2235f942cb1fe17ad694",
+    "branch": "feat/issue-52-suportados",
+    "dirty": false
+  },
+  "created_at": "2026-10-29T01:34:34.466079-03:00",
+  "outputs": {
+    "analysis.csv": "2b13c55be2b3721bc1e9b3aa76e4234b1362f2228606cc36bd6056451fbf328d",
+    "summary.csv": "3305bbfbe4850591daa4699a325e08e22cb44c2bb7ca6313ba7b8095f79fb1b8",
+    "summary.md": "c4d1417777e65a1bcb8ba40247b86a6fc3182933b37aa648533a9546c8087d61",
+    "paired.csv": "582348a235fb7767647d7291e179079f57de21b7644bfa68636c37d8bb0a7d43",
+    "references_summary.csv": "70a88519e6b0f7ebaa78d303a79c7c0cbb8ec59200f182160a24d04b7ac2b06c"
+  }
+}

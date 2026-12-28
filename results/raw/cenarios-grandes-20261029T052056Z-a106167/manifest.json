@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "execution_id": "cenarios-grandes-20261029T052056Z-a106167",
+  "status": "complete",
+  "command": "python -m knapsack_ga.experiment configs/cenarios-grandes.json",
+  "git": {
+    "commit": "a106167dd2d07bab3e35cabdf0a3cbf810768a7b",
+    "branch": "feat/issue-49-cenarios",
+    "dirty": false
+  },
+  "started_at": "2026-10-29T02:20:56-03:00",
+  "finished_at": "2026-10-29T02:29:58-03:00",
+  "duration_seconds": 541.7838803759987,
+  "environment": {
+    "python": "3.13.15",
+    "implementation": "CPython",
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "processor": "AMD Ryzen 5 5500U with Radeon Graphics",
+    "cpu_count": 12,
+    "packages": {
+      "knapsack-ga": "0.1.0",
+      "matplotlib": "3.11.2"
+    },
+    "lock_sha256": "ad4b09dd6dce48de13c98f063e82d0f83f21d27183586c113dce6a93764996e0"
+  },
+  "config": {
+    "file": "configs/cenarios-grandes.json",
+    "sha256": "1535ed04b6feff97cadea7bd7ceaed8b1cdac4531560ea4ec693276da24b2616"
+  },
+  "instance_sets": [
+    {
+      "name": "horas30-grandes",
+      "file": "instances/cenarios-horas30-grandes.jsonl",
+      "sha256": "698262633f83c2a8dd26605b2518e42fe58e2879cedd2809565138ab65c637d1",
+      "instances": 6
+    },
+    {
+      "name": "horas50-grandes",
+      "file": "instances/cenarios-horas50-grandes.jsonl",
+      "sha256": "9aa12a235f85647f9c58449d9771750e0399199baec4c263a31b6519027096f8",
+      "instances": 6
+    },
+    {
+      "name": "horas70-grandes",
+      "file": "instances/cenarios-horas70-grandes.jsonl",
+      "sha256": "b3b8a0c4a069451055b409d2cc31c978469a5c8b56d7a349382f91bce8308a47",
+      "instances": 6
+    },
+    {
+      "name": "ligacao1-grandes",
+      "file": "instances/cenarios-ligacao1-grandes.jsonl",
+      "sha256": "b42c5b3af01de8d97592ba7bd74341ef0d81e24a7033150e605734d73e76f42a",
+      "instances": 6
+    },
+    {
+      "name": "ligacao4-grandes",
+      "file": "instances/cenarios-ligacao4-grandes.jsonl",
+      "sha256": "a016736c41c60b0473b79ac6bf14292f5872f37ae1fde7fcea59d39470572525",
+      "instances": 6
+    }
+  ],
+  "seeds": {
+    "rule": "100 * semente_da_instancia + k (Q56)",
+    "per_instance": 10
+  },
+  "counts": {
+    "runs": 600,
+    "references": 30
+  },
+  "outputs": {
+    "config.json": "1535ed04b6feff97cadea7bd7ceaed8b1cdac4531560ea4ec693276da24b2616",
+    "runs.csv": "7c565a2d7ef68ee09df7ca48288e07e11083d429a3830b30ea5ce83834c8414b",
+    "fronts.jsonl": "fcd773611d522677a387b297fb28fd6f7100ce9d65d8995ff33bec4f4ae858aa",
+    "references.jsonl": "8075ec07ea798ef199c936d708cf3c032ac7e698aeb435aa5daade70a117d14f"
+  }
+}

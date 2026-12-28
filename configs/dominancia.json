@@ -1,0 +1,26 @@
+{
+  "name": "dominancia",
+  "description": "Reproduz a entrega com sementes e orçamento originais (Q81).",
+  "instance_sets": [
+    {
+      "name": "base-pequenas",
+      "file": "instances/base-pequenas.jsonl",
+      "sizes": [
+        10,
+        15,
+        20
+      ],
+      "per_size": 3,
+      "seed_offset": 0,
+      "generator": {}
+    }
+  ],
+  "seeds": 10,
+  "algorithms": [
+    "ga"
+  ],
+  "references": true,
+  "ga": {
+    "dominance": "strong"
+  }
+}

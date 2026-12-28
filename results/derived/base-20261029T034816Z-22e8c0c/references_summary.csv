@@ -1,0 +1,10 @@
+set,instance,n,front_size,supported,not_supported
+base,n010_i0,10,24,9,15
+base,n010_i1,10,28,8,20
+base,n010_i2,10,27,8,19
+base,n015_i0,15,49,10,39
+base,n015_i1,15,36,12,24
+base,n015_i2,15,42,10,32
+base,n020_i0,20,76,13,63
+base,n020_i1,20,69,12,57
+base,n020_i2,20,57,12,45

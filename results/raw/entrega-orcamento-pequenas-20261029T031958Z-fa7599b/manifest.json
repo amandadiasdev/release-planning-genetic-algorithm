@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "execution_id": "entrega-orcamento-pequenas-20261029T031958Z-fa7599b",
+  "status": "complete",
+  "command": "python -m knapsack_ga.experiment configs/entrega-orcamento-pequenas.json",
+  "git": {
+    "commit": "fa7599bc079ced1767c59836a69bc9282a8db9fc",
+    "branch": "feat/issue-79-entrega-orcamento",
+    "dirty": false
+  },
+  "started_at": "2026-10-29T00:19:58-03:00",
+  "finished_at": "2026-10-29T00:21:36-03:00",
+  "duration_seconds": 97.29125939999358,
+  "environment": {
+    "python": "3.13.15",
+    "implementation": "CPython",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+    "cpu_count": 12,
+    "packages": {
+      "knapsack-ga": "0.1.0",
+      "matplotlib": "3.11.2"
+    },
+    "lock_sha256": "b1e8c3ec63d90a0cf4aaa56d63f5746ae951e042f3eb793949d6b22f48dd59fb"
+  },
+  "config": {
+    "file": "configs/entrega-orcamento-pequenas.json",
+    "sha256": "d3b17c7dc6b919728c2708852c377f8d6caef2836c57bac0770a805f0b1dd80d"
+  },
+  "instance_sets": [
+    {
+      "name": "entrega-pequenas",
+      "file": "instances/entrega-pequenas.jsonl",
+      "sha256": "fc35cecae23b06ff6fd1217a9eb21335ddb47a45de954b73c044166ee9f93ab7",
+      "instances": 9
+    }
+  ],
+  "seeds": {
+    "rule": "100 * semente_da_instancia + k (Q56)",
+    "per_instance": 10
+  },
+  "counts": {
+    "runs": 180,
+    "references": 9
+  },
+  "outputs": {
+    "config.json": "d3b17c7dc6b919728c2708852c377f8d6caef2836c57bac0770a805f0b1dd80d",
+    "runs.csv": "5e70b14ca90bf8de889316cedc83516500537c72ad610b5ccc8632ab517cd33c",
+    "fronts.jsonl": "ea4e15da9e746f399a9189e5f0be17c0042a64dc1ce031e194a428042101ef1d",
+    "references.jsonl": "533909eac347a42a52588c062e5f6d7996612cd18802e4b79f6039ea10bdbac6"
+  }
+}

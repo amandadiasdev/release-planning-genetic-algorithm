@@ -1,0 +1,12 @@
+{
+  "name": "exemplo",
+  "description": "Como o cruzamento muda a fronteira em relação ao GA padrão e à busca aleatória?",
+  "instance_sets": [
+    {"name": "exemplo", "file": "instances/exemplo.jsonl", "sizes": [5, 8], "per_size": 1, "seed_offset": 90000, "generator": {}}
+  ],
+  "seeds": 2,
+  "algorithms": ["ga", "random"],
+  "references": true,
+  "ga": {"population_size": 10, "generations": 10},
+  "variations": {"crossover_rate": [0.5]}
+}

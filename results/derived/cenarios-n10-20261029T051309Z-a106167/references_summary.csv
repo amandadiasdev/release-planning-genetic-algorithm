@@ -1,0 +1,16 @@
+set,instance,n,front_size,supported,not_supported
+horas30-n10,n010_i0,10,16,7,9
+horas30-n10,n010_i1,10,16,6,10
+horas30-n10,n010_i2,10,15,5,10
+horas50-n10,n010_i0,10,22,7,15
+horas50-n10,n010_i1,10,29,8,21
+horas50-n10,n010_i2,10,23,7,16
+horas70-n10,n010_i0,10,27,9,18
+horas70-n10,n010_i1,10,34,9,25
+horas70-n10,n010_i2,10,30,7,23
+ligacao1-n10,n010_i0,10,40,6,34
+ligacao1-n10,n010_i1,10,37,6,31
+ligacao1-n10,n010_i2,10,30,6,24
+ligacao4-n10,n010_i0,10,21,7,14
+ligacao4-n10,n010_i1,10,20,8,12
+ligacao4-n10,n010_i2,10,18,7,11

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "raw_folder": "results/raw/entrega-orcamento-grandes-20261029T032137Z-fa7599b",
+  "inputs": {
+    "results/raw/entrega-orcamento-grandes-20261029T032137Z-fa7599b/manifest.json": "86937da0c48201efa00357e6e6cc08c4b335b94643ce9fdc3f9019c35ab75210",
+    "results/raw/entrega-orcamento-grandes-20261029T032137Z-fa7599b/config.json": "84dd3e4e1a0749f5928ba7d8d3c615c2c2f7b9360f0edf1bcba59625879fa026",
+    "results/raw/entrega-orcamento-grandes-20261029T032137Z-fa7599b/runs.csv": "ba37f2e1c26dee2417ffe75e0125500e754e03d5ec9970b5be94a934bc228eac",
+    "results/raw/entrega-orcamento-grandes-20261029T032137Z-fa7599b/fronts.jsonl": "55418bd657dd4e358ffb98e44f9e5e8ffb806f276fb0bba9f6209da84c5bd8a0",
+    "results/raw/entrega-orcamento-grandes-20261029T032137Z-fa7599b/references.jsonl": "1663dab3a143f8e216cf30f28cb4e9b014609c581e05b93aaf097c35ae5eb7dc",
+    "instances/entrega-grandes.jsonl": "9ef9b17027a3e01971a30bd9866c765f8190f20a254eaa826e082abfa0bd5c60"
+  },
+  "git": {
+    "commit": "fa7599bc079ced1767c59836a69bc9282a8db9fc",
+    "branch": "feat/issue-79-entrega-orcamento",
+    "dirty": false
+  },
+  "created_at": "2026-10-29T01:10:03.008622-03:00",
+  "outputs": {
+    "analysis.csv": "40ea18fa7529e83adf278d22e0300101debbd13d2feb4b74bfe0df3a4d15b8db",
+    "summary.csv": "3ab8ee420e3c28c35111299f0721b67141e8771bafd7f652d59dd5bb2cdd548a",
+    "summary.md": "bb598e66ebe16d667012a78ea5de27d892f6c8f66fd2a1308b05c9f7755de200",
+    "paired.csv": "582348a235fb7767647d7291e179079f57de21b7644bfa68636c37d8bb0a7d43"
+  }
+}

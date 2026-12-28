@@ -1,0 +1,30 @@
+# Bytecode e caches do Python
+__pycache__/
+*.py[cod]
+
+# Ambientes virtuais
+.venv/
+venv/
+
+# Empacotamento
+build/
+dist/
+*.egg-info/
+
+# Caches de ferramentas
+.pytest_cache/
+.ruff_cache/
+.complexipy_cache/
+.coverage
+htmlcov/
+
+# Editores e sistema operacional
+.vscode/
+.idea/
+.DS_Store
+
+# Rodadas de conferência do arcabouço (Q74).
+results/raw/exemplo-*
+
+# Derivados do exemplo de conferência (Q77).
+results/derived/exemplo-*

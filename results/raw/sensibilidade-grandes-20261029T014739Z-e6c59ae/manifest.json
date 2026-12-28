@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "execution_id": "sensibilidade-grandes-20261029T014739Z-e6c59ae",
+  "status": "complete",
+  "command": "python -m knapsack_ga.experiment configs/sensibilidade-grandes.json",
+  "git": {
+    "commit": "e6c59ae9b0455edc9af35176daf18e4631beb606",
+    "branch": "feat/issue-48-sensibilidade",
+    "dirty": false
+  },
+  "started_at": "2026-10-28T22:47:39-03:00",
+  "finished_at": "2026-10-28T23:09:38-03:00",
+  "duration_seconds": 1318.1412618000177,
+  "environment": {
+    "python": "3.13.15",
+    "implementation": "CPython",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+    "cpu_count": 12,
+    "packages": {
+      "knapsack-ga": "0.1.0",
+      "matplotlib": "3.11.2"
+    },
+    "lock_sha256": "b1e8c3ec63d90a0cf4aaa56d63f5746ae951e042f3eb793949d6b22f48dd59fb"
+  },
+  "config": {
+    "file": "configs/sensibilidade-grandes.json",
+    "sha256": "905752a21f2842f26358ce8cc4639f3a1c1ecc5582a8122da11aced347c72c9c"
+  },
+  "instance_sets": [
+    {
+      "name": "calibracao-grandes",
+      "file": "instances/calibracao-grandes.jsonl",
+      "sha256": "c6799af64cc264610cdd245efbd1260cdbefe33f6dc41f8d510b5ecebc879636",
+      "instances": 6
+    }
+  ],
+  "seeds": {
+    "rule": "100 * semente_da_instancia + k (Q56)",
+    "per_instance": 10
+  },
+  "counts": {
+    "runs": 1080,
+    "references": 6
+  },
+  "outputs": {
+    "config.json": "905752a21f2842f26358ce8cc4639f3a1c1ecc5582a8122da11aced347c72c9c",
+    "runs.csv": "a4588f52d97d43c85f3c1140e9bac039b224f056311365074739cb388ff51e8d",
+    "fronts.jsonl": "8a8fbaedd47ada976d7d6fcc388bde6f005428ce3101f663d0f289e38735a43e",
+    "references.jsonl": "ea34b423ca670ac1d43d6efe1902b2b319105cb927c578c9c0b2bd6643bafe81"
+  }
+}

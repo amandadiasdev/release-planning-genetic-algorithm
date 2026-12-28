@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "raw_folder": "results/raw/orcamento-grandes-20261029T022854Z-2f18e93",
+  "inputs": {
+    "results/raw/orcamento-grandes-20261029T022854Z-2f18e93/manifest.json": "b12208cfac62d6554de9bd6504b44a4739e9e48f396d396ee6c2ce385dceae93",
+    "results/raw/orcamento-grandes-20261029T022854Z-2f18e93/config.json": "50486622de90117383bb047aa7af5bae0be36563eff0fa4c408fe7541224adfb",
+    "results/raw/orcamento-grandes-20261029T022854Z-2f18e93/runs.csv": "d8da793f06f6beae2b131ddecca6b146c2afbff9566d1fac4e022a3dc2e0b404",
+    "results/raw/orcamento-grandes-20261029T022854Z-2f18e93/fronts.jsonl": "bc9a97bbce85ff87ba5fc40670b4a81598e49eb9713ec9f3202130fda8dd4a42",
+    "results/raw/orcamento-grandes-20261029T022854Z-2f18e93/references.jsonl": "9de64fe5bd60361ad2d53f52abef04925529cd2a2bfdcb08771b9aeb9b3b835b",
+    "instances/calibracao-grandes-200.jsonl": "65e0d8fcda21a1d7bfd27fdfc922668fcfbd5ddba42afac256d7260c968777d7"
+  },
+  "git": {
+    "commit": "2f18e93ad6aac70f273d19fa65d57c3a480fbf89",
+    "branch": "feat/issue-58-orcamento-grandes",
+    "dirty": false
+  },
+  "created_at": "2026-10-28T23:51:08.886047-03:00",
+  "outputs": {
+    "analysis.csv": "1af6e46f794c05d95910c7a42d4587393720ecaea1171e1c9fe369eeaf4599db",
+    "summary.csv": "cd672ded5eb713a0a891bfbc4fee3d0b6f46d55a84c274ebc5f848c42ae4e1dc",
+    "summary.md": "d90553790660410a6e5b7165dad362f763feeed3e735158c72b0f7c6f423e99d",
+    "paired.csv": "4acf3e9322b7cde6589c81bf8c31059b6174c5231da8476107501ab2a10f800c",
+    "figures/sensibilidade_evaluations_per_requirement.png": "1ca4b8f415dccbf434227f175a209ab89b0cb1ffa5c38de893242b43348dd345"
+  }
+}

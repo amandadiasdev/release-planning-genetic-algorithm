@@ -1,0 +1,82 @@
+{
+  "name": "cenarios-grandes",
+  "description": "Cenários (Q79): o GA continua acima da busca aleatória, no mesmo orçamento, com poucas e com muitas horas (P10) e com a ligação forte e a fraca entre satisfação e risco (P11)? Como o tamanho da fronteira exata muda em cada cenário (P12)?",
+  "instance_sets": [
+    {
+      "name": "horas30-grandes",
+      "file": "instances/cenarios-horas30-grandes.jsonl",
+      "sizes": [
+        50,
+        100
+      ],
+      "per_size": 3,
+      "seed_offset": 10000,
+      "generator": {
+        "capacity_ratio": 0.3
+      }
+    },
+    {
+      "name": "horas50-grandes",
+      "file": "instances/cenarios-horas50-grandes.jsonl",
+      "sizes": [
+        50,
+        100
+      ],
+      "per_size": 3,
+      "seed_offset": 10000,
+      "generator": {}
+    },
+    {
+      "name": "horas70-grandes",
+      "file": "instances/cenarios-horas70-grandes.jsonl",
+      "sizes": [
+        50,
+        100
+      ],
+      "per_size": 3,
+      "seed_offset": 10000,
+      "generator": {
+        "capacity_ratio": 0.7
+      }
+    },
+    {
+      "name": "ligacao1-grandes",
+      "file": "instances/cenarios-ligacao1-grandes.jsonl",
+      "sizes": [
+        50,
+        100
+      ],
+      "per_size": 3,
+      "seed_offset": 10000,
+      "generator": {
+        "risk_shift_range": [
+          -1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "ligacao4-grandes",
+      "file": "instances/cenarios-ligacao4-grandes.jsonl",
+      "sizes": [
+        50,
+        100
+      ],
+      "per_size": 3,
+      "seed_offset": 10000,
+      "generator": {
+        "risk_shift_range": [
+          -4,
+          4
+        ]
+      }
+    }
+  ],
+  "seeds": 10,
+  "algorithms": [
+    "ga",
+    "random"
+  ],
+  "references": true,
+  "ga": {}
+}

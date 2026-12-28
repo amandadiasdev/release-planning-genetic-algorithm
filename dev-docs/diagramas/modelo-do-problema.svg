@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Modelo matemático da Camada 1 (dev-docs/[02] Modelagem do Problema.md): parâmetros, variável de decisão, premissas, objetivos e restrição. O README mostra modelo-do-problema.png, gerado a partir deste arquivo. -->
+<svg width="1920" height="1900" viewBox="0 0 1920 1900" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style><![CDATA[@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Serif+Display:ital@0;1&display=swap');]]></style>
+<rect width="1920" height="1900" fill="#FBFAF5"/>
+<text x="120" y="100" font-family="'DM Sans', sans-serif" font-size="26" font-weight="700" fill="#3D2F86" text-anchor="start" letter-spacing="1.5">CAMADA 1 · MODELO MATEMÁTICO</text>
+<text x="120" y="200" font-family="'DM Serif Display', serif" font-size="96" font-weight="400" fill="#0F2318" text-anchor="start">Modelo do problema</text>
+<text x="120" y="262" font-family="'DM Sans', sans-serif" font-size="34" font-weight="400" fill="#4F5D54" text-anchor="start">Quais requisitos entram na próxima versão, dentro das horas da equipe</text>
+<text x="120" y="372" font-family="'DM Sans', sans-serif" font-size="26" font-weight="700" fill="#3D2F86" text-anchor="start" letter-spacing="1.5">PARÂMETROS</text>
+<text x="1800" y="372" font-family="'DM Sans', sans-serif" font-size="26" font-weight="400" fill="#4F5D54" text-anchor="end">dados de entrada, todos inteiros ≥ 1; <tspan font-style='italic'>i</tspan> vai de 1 a <tspan font-style='italic'>n</tspan></text>
+<rect x="120" y="400" width="316" height="300" rx="28" fill="#FFFFFF" stroke="#DDDFD9" stroke-width="4"/>
+<text x="156" y="524" font-family="'DM Serif Display', serif" font-size="104" font-weight="400" fill="#0F2318" text-anchor="start"><tspan fill="#0F2318" font-style="italic">n</tspan></text>
+<text x="156" y="590" font-family="'DM Sans', sans-serif" font-size="32" font-weight="700" fill="#0F2318" text-anchor="start">Quantidade</text>
+<text x="156" y="632" font-family="'DM Sans', sans-serif" font-size="28" font-weight="400" fill="#4F5D54" text-anchor="start">de requisitos</text>
+<rect x="461" y="400" width="316" height="300" rx="28" fill="#F4EEDD" stroke="#E09A2B" stroke-width="4"/>
+<text x="497" y="524" font-family="'DM Serif Display', serif" font-size="104" font-weight="400" fill="#8A5A0B" text-anchor="start"><tspan fill="#8A5A0B" font-style="italic">e</tspan><tspan fill="#8A5A0B" font-style="italic" font-size="57" dy="21">i</tspan></text>
+<text x="497" y="590" font-family="'DM Sans', sans-serif" font-size="32" font-weight="700" fill="#0F2318" text-anchor="start">Esforço</text>
+<text x="497" y="632" font-family="'DM Sans', sans-serif" font-size="28" font-weight="400" fill="#4F5D54" text-anchor="start">do requisito <tspan font-style='italic'>i</tspan>,</text>
+<text x="497" y="670" font-family="'DM Sans', sans-serif" font-size="28" font-weight="400" fill="#4F5D54" text-anchor="start">em horas</text>
+<rect x="802" y="400" width="316" height="300" rx="28" fill="#E3F1E6" stroke="#1B6E45" stroke-width="4"/>
+<text x="838" y="524" font-family="'DM Serif Display', serif" font-size="104" font-weight="400" fill="#1B6E45" text-anchor="start"><tspan fill="#1B6E45" font-style="italic">s</tspan><tspan fill="#1B6E45" font-style="italic" font-size="57" dy="21">i</tspan></text>
+<text x="838" y="590" font-family="'DM Sans', sans-serif" font-size="32" font-weight="700" fill="#0F2318" text-anchor="start">Satisfação</text>
+<text x="838" y="632" font-family="'DM Sans', sans-serif" font-size="28" font-weight="400" fill="#4F5D54" text-anchor="start">do requisito <tspan font-style='italic'>i</tspan></text>
+<rect x="1143" y="400" width="316" height="300" rx="28" fill="#FBE4EA" stroke="#D9406A" stroke-width="4"/>
+<text x="1179" y="524" font-family="'DM Serif Display', serif" font-size="104" font-weight="400" fill="#B52A55" text-anchor="start"><tspan fill="#B52A55" font-style="italic">r</tspan><tspan fill="#B52A55" font-style="italic" font-size="57" dy="21">i</tspan></text>
+<text x="1179" y="590" font-family="'DM Sans', sans-serif" font-size="32" font-weight="700" fill="#0F2318" text-anchor="start">Risco</text>
+<text x="1179" y="632" font-family="'DM Sans', sans-serif" font-size="28" font-weight="400" fill="#4F5D54" text-anchor="start">do requisito <tspan font-style='italic'>i</tspan></text>
+<rect x="1484" y="400" width="316" height="300" rx="28" fill="#F4EEDD" stroke="#E09A2B" stroke-width="4"/>
+<text x="1520" y="524" font-family="'DM Serif Display', serif" font-size="104" font-weight="400" fill="#8A5A0B" text-anchor="start"><tspan fill="#8A5A0B" font-style="italic">C</tspan></text>
+<text x="1520" y="590" font-family="'DM Sans', sans-serif" font-size="32" font-weight="700" fill="#0F2318" text-anchor="start">Capacidade</text>
+<text x="1520" y="632" font-family="'DM Sans', sans-serif" font-size="28" font-weight="400" fill="#4F5D54" text-anchor="start">horas da equipe</text>
+<text x="120" y="792" font-family="'DM Sans', sans-serif" font-size="26" font-weight="700" fill="#3D2F86" text-anchor="start" letter-spacing="1.5">VARIÁVEL DE DECISÃO</text>
+<text x="972" y="792" font-family="'DM Sans', sans-serif" font-size="26" font-weight="700" fill="#3D2F86" text-anchor="start" letter-spacing="1.5">PREMISSAS SOBRE OS DADOS</text>
+<rect x="120" y="820" width="828" height="340" rx="28" fill="#ECE8F7" stroke="#3D2F86" stroke-width="4"/>
+<text x="168" y="932" font-family="'DM Serif Display', serif" font-size="88" font-weight="400" fill="#0F2318" text-anchor="start"><tspan fill="#3D2F86" font-style="italic">x</tspan><tspan fill="#3D2F86" font-style="italic" font-size="48" dy="18">i</tspan><tspan fill="#0F2318" dy="-18"> ∈ {0, 1}</tspan></text>
+<text x="168" y="990" font-family="'DM Sans', sans-serif" font-size="30" font-weight="400" fill="#0F2318" text-anchor="start">Um plano é o vetor <tspan font-style='italic'>x</tspan> = (<tspan font-style='italic'>x</tspan><tspan font-size='21' dy='8'>1</tspan><tspan dy='-8'>, …, </tspan><tspan font-style='italic'>x</tspan><tspan font-size='21' dy='8' font-style='italic'>n</tspan><tspan dy='-8'>)</tspan></text>
+<rect x="168" y="1020" width="72" height="72" rx="14" fill="#3D2F86"/>
+<text x="204" y="1069" font-family="'DM Sans', sans-serif" font-size="38" font-weight="700" fill="#ECE8F7" text-anchor="middle">1</text>
+<text x="204" y="1126" font-family="'DM Sans', sans-serif" font-size="26" font-weight="400" fill="#4F5D54" text-anchor="middle">1</text>
+<rect x="256" y="1020" width="72" height="72" rx="14" fill="#FFFFFF" stroke="#3D2F86" stroke-width="3"/>
+<text x="292" y="1069" font-family="'DM Sans', sans-serif" font-size="38" font-weight="700" fill="#3D2F86" text-anchor="middle">0</text>
+<text x="292" y="1126" font-family="'DM Sans', sans-serif" font-size="26" font-weight="400" fill="#4F5D54" text-anchor="middle">2</text>
+<rect x="344" y="1020" width="72" height="72" rx="14" fill="#3D2F86"/>
+<text x="380" y="1069" font-family="'DM Sans', sans-serif" font-size="38" font-weight="700" fill="#ECE8F7" text-anchor="middle">1</text>
+<text x="380" y="1126" font-family="'DM Sans', sans-serif" font-size="26" font-weight="400" fill="#4F5D54" text-anchor="middle">3</text>
+<rect x="432" y="1020" width="72" height="72" rx="14" fill="#3D2F86"/>
+<text x="468" y="1069" font-family="'DM Sans', sans-serif" font-size="38" font-weight="700" fill="#ECE8F7" text-anchor="middle">1</text>
+<text x="468" y="1126" font-family="'DM Sans', sans-serif" font-size="26" font-weight="400" fill="#4F5D54" text-anchor="middle">4</text>
+<rect x="520" y="1020" width="72" height="72" rx="14" fill="#FFFFFF" stroke="#3D2F86" stroke-width="3"/>
+<text x="556" y="1069" font-family="'DM Sans', sans-serif" font-size="38" font-weight="700" fill="#3D2F86" text-anchor="middle">0</text>
+<text x="556" y="1126" font-family="'DM Sans', sans-serif" font-size="26" font-weight="400" fill="#4F5D54" text-anchor="middle">5</text>
+<text x="632" y="1052" font-family="'DM Sans', sans-serif" font-size="28" font-weight="400" fill="#0F2318" text-anchor="start"><tspan font-weight='700'>1</tspan> = entra na versão</text>
+<text x="632" y="1092" font-family="'DM Sans', sans-serif" font-size="28" font-weight="400" fill="#0F2318" text-anchor="start"><tspan font-weight='700'>0</tspan> = fica de fora</text>
+<text x="632" y="1126" font-family="'DM Sans', sans-serif" font-size="26" font-weight="400" fill="#4F5D54" text-anchor="start">exemplo com <tspan font-style='italic'>n</tspan> = 5</text>
+<rect x="972" y="820" width="828" height="340" rx="28" fill="#FFFFFF" stroke="#DDDFD9" stroke-width="4"/>
+<text x="1020" y="932" font-family="'DM Serif Display', serif" font-size="72" font-weight="400" fill="#0F2318" text-anchor="start"><tspan fill="#8A5A0B" font-style="italic">e</tspan><tspan fill="#8A5A0B" font-style="italic" font-size="40" dy="14">i</tspan><tspan fill="#0F2318" dy="-14"> ≤ </tspan><tspan fill="#8A5A0B" font-style="italic">C</tspan></text>
+<text x="1330" y="902" font-family="'DM Sans', sans-serif" font-size="28" font-weight="700" fill="#0F2318" text-anchor="start">para todo <tspan font-style='italic'>i</tspan></text>
+<text x="1330" y="940" font-family="'DM Sans', sans-serif" font-size="28" font-weight="400" fill="#4F5D54" text-anchor="start">cada requisito cabe</text>
+<text x="1330" y="976" font-family="'DM Sans', sans-serif" font-size="28" font-weight="400" fill="#4F5D54" text-anchor="start">sozinho nas horas</text>
+<line x1="1020" y1="1010" x2="1752" y2="1010" stroke="#DDDFD9" stroke-width="3"/>
+<text x="1060" y="1102" font-family="'DM Serif Display', serif" font-size="80" font-weight="400" fill="#0F2318" text-anchor="middle">Σ</text>
+<text x="1060" y="1040" font-family="'DM Serif Display', serif" font-size="24" font-weight="400" fill="#0F2318" text-anchor="middle"><tspan font-style="italic">n</tspan></text>
+<text x="1060" y="1131" font-family="'DM Serif Display', serif" font-size="24" font-weight="400" fill="#0F2318" text-anchor="middle"><tspan font-style="italic">i</tspan> = 1</text>
+<text x="1110" y="1100" font-family="'DM Serif Display', serif" font-size="72" font-weight="400" fill="#0F2318" text-anchor="start"><tspan fill="#8A5A0B" font-style="italic">e</tspan><tspan fill="#8A5A0B" font-style="italic" font-size="40" dy="14">i</tspan><tspan fill="#0F2318" dy="-14"> &gt; </tspan><tspan fill="#8A5A0B" font-style="italic">C</tspan></text>
+<text x="1330" y="1070" font-family="'DM Sans', sans-serif" font-size="28" font-weight="700" fill="#0F2318" text-anchor="start">a lista inteira não cabe:</text>
+<text x="1330" y="1108" font-family="'DM Sans', sans-serif" font-size="28" font-weight="400" fill="#4F5D54" text-anchor="start">é preciso escolher</text>
+<text x="120" y="1222" font-family="'DM Sans', sans-serif" font-size="26" font-weight="700" fill="#3D2F86" text-anchor="start" letter-spacing="1.5">OBJETIVOS E RESTRIÇÃO</text>
+<rect x="120" y="1250" width="1680" height="170" rx="28" fill="#E3F1E6" stroke="#1B6E45" stroke-width="4"/>
+<text x="168" y="1354" font-family="'DM Sans', sans-serif" font-size="36" font-weight="700" fill="#1B6E45" text-anchor="start">maximizar</text>
+<text x="760" y="1358" font-family="'DM Serif Display', serif" font-size="76" font-weight="400" fill="#0F2318" text-anchor="end"><tspan font-style="italic">S</tspan>(<tspan font-style="italic" fill="#3D2F86">x</tspan>) =</text>
+<text x="822" y="1360" font-family="'DM Serif Display', serif" font-size="100" font-weight="400" fill="#0F2318" text-anchor="middle">Σ</text>
+<text x="822" y="1282" font-family="'DM Serif Display', serif" font-size="30" font-weight="400" fill="#0F2318" text-anchor="middle"><tspan font-style="italic">n</tspan></text>
+<text x="822" y="1396" font-family="'DM Serif Display', serif" font-size="30" font-weight="400" fill="#0F2318" text-anchor="middle"><tspan font-style="italic">i</tspan> = 1</text>
+<text x="884" y="1358" font-family="'DM Serif Display', serif" font-size="76" font-weight="400" fill="#0F2318" text-anchor="start"><tspan fill="#1B6E45" font-style="italic">s</tspan><tspan fill="#1B6E45" font-style="italic" font-size="42" dy="15">i</tspan><tspan fill="#0F2318" dy="-15"> · </tspan><tspan fill="#3D2F86" font-style="italic">x</tspan><tspan fill="#3D2F86" font-style="italic" font-size="42" dy="15">i</tspan></text>
+<text x="1752" y="1354" font-family="'DM Sans', sans-serif" font-size="30" font-weight="500" fill="#0F2318" text-anchor="end">satisfação total</text>
+<rect x="120" y="1444" width="1680" height="170" rx="28" fill="#FBE4EA" stroke="#D9406A" stroke-width="4"/>
+<text x="168" y="1548" font-family="'DM Sans', sans-serif" font-size="36" font-weight="700" fill="#B52A55" text-anchor="start">minimizar</text>
+<text x="760" y="1552" font-family="'DM Serif Display', serif" font-size="76" font-weight="400" fill="#0F2318" text-anchor="end"><tspan font-style="italic">R</tspan>(<tspan font-style="italic" fill="#3D2F86">x</tspan>) =</text>
+<text x="822" y="1554" font-family="'DM Serif Display', serif" font-size="100" font-weight="400" fill="#0F2318" text-anchor="middle">Σ</text>
+<text x="822" y="1476" font-family="'DM Serif Display', serif" font-size="30" font-weight="400" fill="#0F2318" text-anchor="middle"><tspan font-style="italic">n</tspan></text>
+<text x="822" y="1590" font-family="'DM Serif Display', serif" font-size="30" font-weight="400" fill="#0F2318" text-anchor="middle"><tspan font-style="italic">i</tspan> = 1</text>
+<text x="884" y="1552" font-family="'DM Serif Display', serif" font-size="76" font-weight="400" fill="#0F2318" text-anchor="start"><tspan fill="#B52A55" font-style="italic">r</tspan><tspan fill="#B52A55" font-style="italic" font-size="42" dy="15">i</tspan><tspan fill="#0F2318" dy="-15"> · </tspan><tspan fill="#3D2F86" font-style="italic">x</tspan><tspan fill="#3D2F86" font-style="italic" font-size="42" dy="15">i</tspan></text>
+<text x="1752" y="1548" font-family="'DM Sans', sans-serif" font-size="30" font-weight="500" fill="#0F2318" text-anchor="end">risco total</text>
+<rect x="120" y="1638" width="1680" height="170" rx="28" fill="#F4EEDD" stroke="#E09A2B" stroke-width="4"/>
+<text x="168" y="1742" font-family="'DM Sans', sans-serif" font-size="36" font-weight="700" fill="#8A5A0B" text-anchor="start">sujeito a</text>
+<text x="822" y="1748" font-family="'DM Serif Display', serif" font-size="100" font-weight="400" fill="#0F2318" text-anchor="middle">Σ</text>
+<text x="822" y="1670" font-family="'DM Serif Display', serif" font-size="30" font-weight="400" fill="#0F2318" text-anchor="middle"><tspan font-style="italic">n</tspan></text>
+<text x="822" y="1784" font-family="'DM Serif Display', serif" font-size="30" font-weight="400" fill="#0F2318" text-anchor="middle"><tspan font-style="italic">i</tspan> = 1</text>
+<text x="884" y="1746" font-family="'DM Serif Display', serif" font-size="76" font-weight="400" fill="#0F2318" text-anchor="start"><tspan fill="#8A5A0B" font-style="italic">e</tspan><tspan fill="#8A5A0B" font-style="italic" font-size="42" dy="15">i</tspan><tspan fill="#0F2318" dy="-15"> · </tspan><tspan fill="#3D2F86" font-style="italic">x</tspan><tspan fill="#3D2F86" font-style="italic" font-size="42" dy="15">i</tspan><tspan fill="#0F2318" dy="-15"> ≤ </tspan><tspan fill="#8A5A0B" font-style="italic">C</tspan></text>
+<text x="1752" y="1742" font-family="'DM Sans', sans-serif" font-size="30" font-weight="500" fill="#0F2318" text-anchor="end">horas da equipe</text>
+</svg>

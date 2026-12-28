@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "execution_id": "base-20261029T034816Z-22e8c0c",
+  "status": "complete",
+  "command": "python -m knapsack_ga.experiment configs/base.json",
+  "git": {
+    "commit": "22e8c0cdf20d68784e30ef860061e9ce05882f2d",
+    "branch": "feat/issue-51-reproducao",
+    "dirty": false
+  },
+  "started_at": "2026-10-29T00:48:16-03:00",
+  "finished_at": "2026-10-29T01:01:46-03:00",
+  "duration_seconds": 809.6978502350003,
+  "environment": {
+    "python": "3.13.16",
+    "implementation": "CPython",
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+    "cpu_count": 8,
+    "packages": {
+      "knapsack-ga": "0.1.0",
+      "matplotlib": "3.11.2"
+    },
+    "lock_sha256": "ad4b09dd6dce48de13c98f063e82d0f83f21d27183586c113dce6a93764996e0"
+  },
+  "config": {
+    "file": "configs/base.json",
+    "sha256": "529c3437dc3bd14dbb55195d6246539ea533fab8b6750d42d0305e6ba6e7eafb"
+  },
+  "instance_sets": [
+    {
+      "name": "base",
+      "file": "instances/base.jsonl",
+      "sha256": "69c40642024b1445705f682f452f07fdd308bdddc8bac7c73dfa65e0021d146b",
+      "instances": 18
+    }
+  ],
+  "seeds": {
+    "rule": "100 * semente_da_instancia + k (Q56)",
+    "per_instance": 10
+  },
+  "counts": {
+    "runs": 360,
+    "references": 18
+  },
+  "outputs": {
+    "config.json": "529c3437dc3bd14dbb55195d6246539ea533fab8b6750d42d0305e6ba6e7eafb",
+    "runs.csv": "63fda0c01b5d8e76f2da079a8a073bc73a881dab8fbd2d24faeb4bf2108da856",
+    "fronts.jsonl": "24a95c69590f53769979b5fb2d392aa9e3842e77d11fb7c7227415c7289818a6",
+    "references.jsonl": "f63db8289f80c6dd6d45c7610e048de9b8696091f6fdd23c0f3b9cce25c836c3"
+  }
+}

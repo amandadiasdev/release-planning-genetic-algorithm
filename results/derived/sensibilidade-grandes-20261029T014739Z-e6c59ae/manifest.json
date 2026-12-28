@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "raw_folder": "results/raw/sensibilidade-grandes-20261029T014739Z-e6c59ae",
+  "inputs": {
+    "results/raw/sensibilidade-grandes-20261029T014739Z-e6c59ae/manifest.json": "714c75b898e158ab35c0e7d7531eaac569ced7a8621d2451f070b9b76279e2f6",
+    "results/raw/sensibilidade-grandes-20261029T014739Z-e6c59ae/config.json": "905752a21f2842f26358ce8cc4639f3a1c1ecc5582a8122da11aced347c72c9c",
+    "results/raw/sensibilidade-grandes-20261029T014739Z-e6c59ae/runs.csv": "a4588f52d97d43c85f3c1140e9bac039b224f056311365074739cb388ff51e8d",
+    "results/raw/sensibilidade-grandes-20261029T014739Z-e6c59ae/fronts.jsonl": "8a8fbaedd47ada976d7d6fcc388bde6f005428ce3101f663d0f289e38735a43e",
+    "results/raw/sensibilidade-grandes-20261029T014739Z-e6c59ae/references.jsonl": "ea34b423ca670ac1d43d6efe1902b2b319105cb927c578c9c0b2bd6643bafe81",
+    "instances/calibracao-grandes.jsonl": "c6799af64cc264610cdd245efbd1260cdbefe33f6dc41f8d510b5ecebc879636"
+  },
+  "git": {
+    "commit": "95c54687e7ec3a57cfb1b4373368e33c8b1323b9",
+    "branch": "feat/issue-48-sensibilidade",
+    "dirty": false
+  },
+  "created_at": "2026-10-28T23:12:03.945991-03:00",
+  "outputs": {
+    "analysis.csv": "d345a7036cda7bf2ea6ae988f654234f6e689d3808e07bf99e6ca5009f612ef6",
+    "summary.csv": "18ea303e42f0d95eeefd8542c536d04c57d2c572a69ec88b8f6383452ed527d1",
+    "summary.md": "b347f0155f6a103603b87a9bc42ad1cdc29ab1aa46ec6e1f7e7e94320a3fe9c9",
+    "paired.csv": "e5ef2b95b78ceec6ccc9fcb1cbd47da808db49f3ec5299feff0cba9c560db13d",
+    "figures/sensibilidade_crossover_rate.png": "4de784b8bd61f8d574c28f65304f8c1b57e37cd6ba7ff42cdff51e262f9528e6",
+    "figures/sensibilidade_mutation_chance.png": "541b26ab9502b059f38ebe439b772dd7520d7fa3d356f79e44df50881a293778",
+    "figures/sensibilidade_tournament_size.png": "2f3a844908b3ae1b18bf874c79b9cf5148cf4bf69eac75e92c14c0437935769e",
+    "figures/sensibilidade_population_size.png": "dc741cdfecc3beb794cf1e23973cd407c1d604a8a2640422027a4fbaeeb3992b",
+    "figures/sensibilidade_max_evaluations.png": "2ec7ad8ebe21348e195660cecdf8aaddae14c54bc015b656ce7ab5304c0541d4",
+    "figures/sensibilidade_stagnation.png": "6c269b962325dba7e734b3f63a04a990bfb0a0395e6127ed6edefe674768fbfd",
+    "figures/sensibilidade_penalty.png": "5e3acfb72e643a86cc3044b100f014643425b1bcb1eae513be7acc4c7d1694eb",
+    "figures/sensibilidade_bound_gap.png": "0916c3b110022131793607639933f71143e38356369e3e602c8cf687fc5021ff",
+    "figures/sensibilidade_evaluations_per_requirement.png": "da20f5132ab6dd979850de5cecd10ad7cb958e548c1ba50d7262923b971d22d1"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "orcamento-grandes",
+  "description": "P13: quanto o orçamento proporcional a n (1.000 avaliações por requisito) reduz a lacuna de satisfação em n = 50, 100 e 200.",
+  "instance_sets": [
+    {
+      "name": "calibracao-grandes-200",
+      "file": "instances/calibracao-grandes-200.jsonl",
+      "sizes": [
+        50,
+        100,
+        200
+      ],
+      "per_size": 3,
+      "seed_offset": 5000,
+      "generator": {}
+    }
+  ],
+  "seeds": 10,
+  "algorithms": [
+    "ga"
+  ],
+  "references": true,
+  "ga": {
+    "generations": 2000,
+    "max_evaluations": 20100
+  },
+  "variations": {
+    "evaluations_per_requirement": [
+      1000
+    ]
+  }
+}

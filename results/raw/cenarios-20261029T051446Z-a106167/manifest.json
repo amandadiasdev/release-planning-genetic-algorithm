@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "execution_id": "cenarios-20261029T051446Z-a106167",
+  "status": "complete",
+  "command": "python -m knapsack_ga.experiment configs/cenarios.json",
+  "git": {
+    "commit": "a106167dd2d07bab3e35cabdf0a3cbf810768a7b",
+    "branch": "feat/issue-49-cenarios",
+    "dirty": false
+  },
+  "started_at": "2026-10-29T02:14:46-03:00",
+  "finished_at": "2026-10-29T02:20:50-03:00",
+  "duration_seconds": 363.6437193130005,
+  "environment": {
+    "python": "3.13.15",
+    "implementation": "CPython",
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "processor": "AMD Ryzen 5 5500U with Radeon Graphics",
+    "cpu_count": 12,
+    "packages": {
+      "knapsack-ga": "0.1.0",
+      "matplotlib": "3.11.2"
+    },
+    "lock_sha256": "ad4b09dd6dce48de13c98f063e82d0f83f21d27183586c113dce6a93764996e0"
+  },
+  "config": {
+    "file": "configs/cenarios.json",
+    "sha256": "ef02237e06f4b254a868d02082bba78aebb46197d28c58d6a89c2ced21a8a510"
+  },
+  "instance_sets": [
+    {
+      "name": "horas30",
+      "file": "instances/cenarios-horas30.jsonl",
+      "sha256": "14286075484dffdf2e4d53e3413fbc083b5558ae800c0ee6426bafbeb9f05f05",
+      "instances": 9
+    },
+    {
+      "name": "horas50",
+      "file": "instances/cenarios-horas50.jsonl",
+      "sha256": "e54785aba6882333d520eb53c461d5de44a731c5db56eee54ccd50bbb7731c09",
+      "instances": 9
+    },
+    {
+      "name": "horas70",
+      "file": "instances/cenarios-horas70.jsonl",
+      "sha256": "fa8eb28174ecdacbb5c245e58441a6d7c2abdb1a32908b3f55325bec594d552d",
+      "instances": 9
+    },
+    {
+      "name": "ligacao1",
+      "file": "instances/cenarios-ligacao1.jsonl",
+      "sha256": "3e20d5cce1f993a9b07f7eead97b898efeb6dba1db9d66e777a946b78a7720a4",
+      "instances": 9
+    },
+    {
+      "name": "ligacao4",
+      "file": "instances/cenarios-ligacao4.jsonl",
+      "sha256": "ac3f2aee919c010288ed741f724c60cb1f2723c04326dc52bfdef59db54c182b",
+      "instances": 9
+    }
+  ],
+  "seeds": {
+    "rule": "100 * semente_da_instancia + k (Q56)",
+    "per_instance": 10
+  },
+  "counts": {
+    "runs": 900,
+    "references": 45
+  },
+  "outputs": {
+    "config.json": "ef02237e06f4b254a868d02082bba78aebb46197d28c58d6a89c2ced21a8a510",
+    "runs.csv": "684f41dbe79e255f02bbf67aabbe2949480f599eb26ee1cb122aaebb9d079172",
+    "fronts.jsonl": "81ceef3f24cda8279afa08cd8a6ad8104f41674cc38a60865a5e1e3ec2c7ba81",
+    "references.jsonl": "3a6aec5d38c646c3eb9412c4ab6405045184724c434eedb85aecd875d4c596bc"
+  }
+}

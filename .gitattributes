@@ -1,0 +1,5 @@
+# Os manifestos guardam o SHA-256 destes arquivos (Q75, Q77, Q86). O Git guarda
+# e devolve os bytes exatos, sem trocar a quebra de linha em nenhum sistema.
+configs/** -text
+instances/** -text
+results/** -text

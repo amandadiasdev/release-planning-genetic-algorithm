@@ -1,0 +1,1350 @@
+<!doctype html>
+<!-- A modelagem do [02] em página: cada decisão com exemplo e esboço, e uma aba que testa as regras numa instância sorteada. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<title>Decisões de modelagem X05</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+  /* Página só no tema claro, por escolha. */
+  :root {
+    color-scheme: light;
+    --ground: #f4f6f5;
+    --surface: #ffffff;
+    --ink: #16201e;
+    --muted: #56635f;
+    --line: #d5dcd9;
+    --sat: #1f5bb8;
+    --risk: #a8431a;
+    --mark: #fff0b8;
+    --code-bg: #eaefed;
+    --bad: #a11d1d;
+  }
+
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  .page {
+    max-width: 840px;
+    margin: 0 auto;
+    padding-inline: 18px;
+    padding-block: 40px 80px;
+    display: grid;
+    gap: 32px;
+  }
+  .panel { display: grid; gap: 48px; }
+  [hidden] { display: none !important; }   /* sem isto, .panel venceria o atributo hidden */
+  h1, h2, h3 {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    text-wrap: balance;
+    line-height: 1.2;
+    margin: 0;
+  }
+  h1 { font-size: 2.2rem; font-weight: 800; }
+  h2 { font-size: 1.55rem; font-weight: 800; }
+  h3 { font-size: 1.15rem; font-weight: 600; }
+  p { margin: 0; }
+  code, pre, .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+  code { font-size: 0.88em; }
+  a { color: inherit; }
+  .muted { color: var(--muted); }
+  .sat { color: var(--sat); font-weight: 700; }
+  .risk { color: var(--risk); font-weight: 700; }
+
+  .intro { display: grid; gap: 14px; }
+  .eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Abas */
+  .tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--ink); flex-wrap: wrap; }
+  .tab {
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    background: transparent;
+    color: var(--muted);
+    border: 2px solid transparent;
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    padding: 8px 18px;
+    margin-bottom: -2px;
+  }
+  .tab[aria-selected="true"] {
+    color: var(--ink);
+    background: var(--surface);
+    border-color: var(--ink);
+    border-bottom: 2px solid var(--surface);
+  }
+
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; }
+  .toc a {
+    text-decoration: none;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+  }
+  .toc a:hover { border-color: var(--ink); }
+
+  /* Exemplo interativo */
+  .lab {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 22px;
+    display: grid;
+    gap: 18px;
+  }
+  .switches { display: flex; flex-wrap: wrap; gap: 10px; }
+  .switch {
+    font: inherit;
+    cursor: pointer;
+    border: 2px solid var(--ink);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 8px;
+    padding: 8px 14px;
+    display: grid;
+    gap: 2px;
+    text-align: left;
+    min-width: 150px;
+  }
+  .switch[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+  .switch b { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-size: 1.05rem; }
+  .switch span { font-size: 0.82rem; opacity: 0.85; }
+  .switch:focus-visible, .toc a:focus-visible, summary:focus-visible, .tab:focus-visible,
+  .run:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 3px solid var(--sat);
+    outline-offset: 2px;
+  }
+  .readout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+  }
+  .readout div { display: grid; gap: 2px; }
+  .readout small { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .readout output { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+  .verdict { border-left: 3px solid var(--ink); padding-left: 12px; }
+  .verdict.bad { border-color: var(--bad); }
+
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 700; color: var(--muted); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  .nowrap td, .nowrap th { white-space: nowrap; }
+  tr.current td { background: var(--mark); }
+  td.bad { color: var(--bad); }
+
+  /* Seções e decisões */
+  section { display: grid; gap: 18px; }
+  .lead { display: grid; gap: 10px; }
+  .model {
+    background: var(--code-bg);
+    border-radius: 8px;
+    padding: 16px 18px;
+    overflow-x: auto;
+    font-size: 0.92rem;
+    line-height: 1.7;
+    margin: 0;
+  }
+  .dec {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 20px;
+    display: grid;
+    gap: 12px;
+  }
+  .dec > header { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .q {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-weight: 600;
+    font-size: 0.85rem;
+    border: 1px solid var(--ink);
+    border-radius: 4px;
+    padding: 0 7px;
+    flex: none;
+  }
+  .q.fixo { border-style: dashed; color: var(--muted); border-color: var(--muted); }
+  .decided { font-weight: 700; }
+  .row { display: grid; gap: 2px; }
+  .row h4 {
+    margin: 0;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--muted);
+  }
+  .open {
+    border: 1px dashed var(--risk);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 0.95rem;
+  }
+  .warn {
+    background: var(--surface);
+    border: 2px solid var(--bad);
+    border-radius: 10px;
+    padding: 18px 20px;
+    display: grid;
+    gap: 12px;
+  }
+  details { border-top: 1px solid var(--line); padding-top: 10px; }
+  summary { cursor: pointer; font-weight: 700; font-size: 0.95rem; }
+  details pre {
+    background: var(--code-bg);
+    border-radius: 6px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    margin: 10px 0 0;
+  }
+  .note { font-size: 0.92rem; color: var(--muted); }
+  ol.steps, ul.plain { margin: 0; padding-left: 1.4em; display: grid; gap: 4px; }
+  footer { font-size: 0.9rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; display: grid; gap: 6px; }
+
+  /* Aba de teste */
+  .form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+    align-items: end;
+  }
+  .field { display: grid; gap: 4px; }
+  .field label { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+  .field input, .field select {
+    font: inherit;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.95rem;
+    padding: 6px 8px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink);
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .run {
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--ink);
+    color: var(--surface);
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    padding: 8px 18px;
+  }
+  .legend { display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.92rem; align-items: center; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .chart-wrap { overflow-x: auto; }
+  .chart-wrap svg { display: block; width: 100%; min-width: 320px; height: auto; }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+  }
+  .stats div { display: grid; gap: 2px; border-left: 3px solid var(--line); padding-left: 10px; }
+  .stats small { color: var(--muted); font-size: 0.8rem; }
+  .stats b { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+  .error { color: var(--bad); font-weight: 700; }
+
+  @media (max-width: 520px) {
+    body { font-size: 16px; }
+    h1 { font-size: 1.8rem; }
+    .lab, .dec, .warn { padding: 16px; }
+    .switch { min-width: 0; flex: 1 1 100%; }
+    .tab { padding: 8px 12px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .switch { transition: background-color 0.12s, color 0.12s; }
+  }
+</style>
+
+<main class="page">
+  <header class="intro">
+    <p class="eyebrow">TP2 · Tema X05 · Mochila 0/1 com dois objetivos</p>
+    <h1>Decisões de modelagem do planejamento de versão</h1>
+    <p>A empresa tem uma lista de requisitos e a equipe tem um número limitado de horas. O programa precisa mostrar ao gerente os melhores planos possíveis, trocando <span class="sat">satisfação</span> por <span class="risk">risco</span>.</p>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Partes da página">
+    <button class="tab" role="tab" id="tab-decisoes" aria-controls="panel-decisoes" aria-selected="true" type="button">Decisões</button>
+    <button class="tab" role="tab" id="tab-testar" aria-controls="panel-testar" aria-selected="false" type="button" tabindex="-1">Testar a modelagem</button>
+  </div>
+
+  <!-- ===================== ABA: DECISÕES ===================== -->
+  <div class="panel" id="panel-decisoes" role="tabpanel" aria-labelledby="tab-decisoes">
+    <div class="intro">
+      <p>Cada decisão tem três partes: o que foi decidido, o que isso quer dizer na prática e um esboço de como fica no código. Os esboços servem para entender a ideia. Eles não são o código do repositório.</p>
+      <nav class="toc" aria-label="Seções">
+        <a href="#exemplo">Exemplo</a>
+        <a href="#modelo">Modelo matemático</a>
+        <a href="#ga">Tradução para o GA</a>
+        <a href="#laco">Laço do algoritmo</a>
+        <a href="#escolha">Comparar e escolher</a>
+        <a href="#instancias">Instâncias</a>
+        <a href="#parametros">Parâmetros</a>
+        <a href="#estrutura">Estrutura do repositório</a>
+      </nav>
+    </div>
+
+    <section id="exemplo" aria-labelledby="t-exemplo">
+      <div class="lead">
+        <h2 id="t-exemplo">O exemplo que acompanha a página</h2>
+        <p>Três requisitos e 6 horas de equipe. Ligue e desligue cada requisito para montar um plano. Os números são inventados, só para estudar.</p>
+      </div>
+      <div class="lab">
+        <div class="switches" role="group" aria-label="Requisitos do plano">
+          <button class="switch" id="sw-0" type="button" aria-pressed="false"><b>A · login com Google</b><span>4 h · satisfação 6 · risco 5</span></button>
+          <button class="switch" id="sw-1" type="button" aria-pressed="true"><b>B · exportar PDF</b><span>3 h · satisfação 4 · risco 2</span></button>
+          <button class="switch" id="sw-2" type="button" aria-pressed="true"><b>C · modo escuro</b><span>2 h · satisfação 2 · risco 1</span></button>
+        </div>
+        <div class="readout" aria-live="polite">
+          <div><small>Plano x</small><output id="o-x">(0, 1, 1)</output></div>
+          <div><small>Horas usadas</small><output id="o-h">5 de 6</output></div>
+          <div><small>Satisfação S</small><output id="o-s" class="sat">6</output></div>
+          <div><small>Risco R</small><output id="o-r" class="risk">3</output></div>
+        </div>
+        <p class="verdict" id="o-v">Na fronteira. Domina o plano A: mesma satisfação, risco menor.</p>
+        <div class="table-wrap">
+          <table class="nowrap">
+            <thead><tr><th>Plano</th><th>x</th><th>Horas</th><th>S</th><th>R</th><th>Situação</th></tr></thead>
+            <tbody id="ex-rows">
+              <tr data-key="000"><td>nenhum</td><td class="mono">(0, 0, 0)</td><td>0</td><td>0</td><td>0</td><td>fronteira</td></tr>
+              <tr data-key="001"><td>C</td><td class="mono">(0, 0, 1)</td><td>2</td><td>2</td><td>1</td><td>fronteira</td></tr>
+              <tr data-key="010"><td>B</td><td class="mono">(0, 1, 0)</td><td>3</td><td>4</td><td>2</td><td>fronteira</td></tr>
+              <tr data-key="011"><td>B+C</td><td class="mono">(0, 1, 1)</td><td>5</td><td>6</td><td>3</td><td>fronteira</td></tr>
+              <tr data-key="100"><td>A</td><td class="mono">(1, 0, 0)</td><td>4</td><td>6</td><td>5</td><td>dominado por B+C</td></tr>
+              <tr data-key="101"><td>A+C</td><td class="mono">(1, 0, 1)</td><td>6</td><td>8</td><td>6</td><td>fronteira</td></tr>
+              <tr data-key="110"><td>A+B</td><td class="mono">(1, 1, 0)</td><td>7</td><td>10</td><td>7</td><td class="bad">estoura as horas</td></tr>
+              <tr data-key="111"><td>A+B+C</td><td class="mono">(1, 1, 1)</td><td>9</td><td>12</td><td>8</td><td class="bad">estoura as horas</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Com 3 requisitos existem 2³ = 8 planos. Com 50, seriam 2⁵⁰, cerca de mil trilhões. Por isso não dá para testar todos e usamos um algoritmo genético (GA).</p>
+      </div>
+    </section>
+
+    <section id="modelo" aria-labelledby="t-modelo">
+      <div class="lead">
+        <h2 id="t-modelo">Camada 1: o modelo matemático</h2>
+        <p>O modelo descreve o problema sem falar de algoritmo nenhum. Ele valeria até para a força bruta. A Aula 06 divide um modelo em quatro partes: parâmetros (números conhecidos antes de decidir), variáveis de decisão (o que se escolhe), função objetivo (a meta) e restrições (regras que toda solução válida obedece).</p>
+      </div>
+<pre class="model">Parâmetros:  n, eᵢ (horas), sᵢ, rᵢ, C        inteiros ≥ 1, i = 1..n
+Premissas:   eᵢ ≤ C para todo i;   Σ eᵢ > C
+Variáveis:   xᵢ ∈ {0, 1}
+
+maximizar   S(x) = Σ sᵢ·xᵢ          (satisfação total)
+minimizar   R(x) = Σ rᵢ·xᵢ          (risco total)
+sujeito a   Σ eᵢ·xᵢ ≤ C             (horas da equipe)</pre>
+
+      <article class="dec" id="f1">
+        <header><span class="q fixo">Tema</span><h3>Uma variável 0 ou 1 por requisito</h3></header>
+        <p class="decided">Fixado pelo tema: xᵢ = 1 se o requisito i entra na versão, xᵢ = 0 se fica de fora.</p>
+        <div class="row"><h4>Na prática</h4><p>Cada requisito é um interruptor, como os botões do exemplo. O tema é a mochila "0/1" e diz que cada requisito entra no máximo uma vez, então não existe "meio requisito". Um plano é a lista dos n interruptores: "fazer B e C" é x = (0, 1, 1).</p></div>
+        <details><summary>No código</summary>
+<pre><code># Um plano é uma tupla com um bit por requisito, na ordem da tabela.
+plan = (0, 1, 1)   # "fazer B e C"</code></pre>
+        </details>
+      </article>
+
+      <article class="dec" id="f2">
+        <header><span class="q fixo">Tema</span><h3>As horas não podem estourar</h3></header>
+        <p class="decided">Fixado pelo tema: Σ eᵢ·xᵢ ≤ C.</p>
+        <div class="row"><h4>Na prática</h4><p>Multiplicar por xᵢ funciona como um interruptor na conta: o requisito que ficou de fora vira 0 e some da soma. Para B+C: 4·0 + 3·1 + 2·1 = 5 horas, e 5 ≤ 6, então o plano cabe. Um plano que cabe é chamado de válido.</p></div>
+        <div class="row"><h4>Por que ≤ e não ≥</h4><p>O ≤ quer dizer "no máximo C horas". Com C = 10, um plano de 8 h é válido (8 ≤ 10) e um de 12 h estoura. Com ≥, a regra viraria "pelo menos 10 h": o plano de 8 h seria inválido e um de 50 h seria válido, o contrário do problema.</p></div>
+        <details><summary>No código</summary>
+<pre><code>def fits(plan, efforts, capacity):
+    """Diz se o plano cabe nas horas da equipe."""
+    used = sum(e for e, x in zip(efforts, plan) if x)
+    return used &lt;= capacity</code></pre>
+        </details>
+      </article>
+
+      <article class="dec" id="f3">
+        <header><span class="q fixo">Tema</span><h3>Dois objetivos que brigam</h3></header>
+        <p class="decided">Fixado pelo tema: maximizar S(x) = Σ sᵢ·xᵢ e minimizar R(x) = Σ rᵢ·xᵢ.</p>
+        <div class="row"><h4>Na prática</h4><p>A descrição fala em satisfação "total" e risco "total", e total quer dizer soma. Os dois objetivos brigam porque os requisitos que mais agradam costumam ser os mais arriscados: no exemplo, A tem a maior satisfação e também o maior risco. Cada plano vira um par de números (S, R), e é esse par que usamos para comparar planos.</p></div>
+        <details><summary>No código</summary>
+<pre><code>def evaluate(plan, satisfaction, risk):
+    """Devolve o par (S, R) do plano."""
+    s = sum(v for v, x in zip(satisfaction, plan) if x)
+    r = sum(v for v, x in zip(risk, plan) if x)
+    return (s, r)</code></pre>
+        </details>
+      </article>
+
+      <article class="dec" id="q1">
+        <header><span class="q">Q1</span><h3>Esforço em horas inteiras</h3></header>
+        <p class="decided">eᵢ e C são inteiros, com eᵢ ≥ 1.</p>
+        <div class="row"><h4>Na prática</h4><p>Estimativas costumam ser feitas em horas cheias, e todo requisito dá algum trabalho, então esforço 0 não existe. Com inteiros, as contas são exatas.</p></div>
+        <div class="row"><h4>Por que não números com fração</h4><p>O computador erra na última casa com frações: em Python, <code>0.1 + 0.2</code> dá <code>0.30000000000000004</code>. Um plano que gasta exatamente 6 horas poderia parecer que passou do limite.</p></div>
+        <details><summary>No código</summary>
+<pre><code>efforts = [4, 3, 2]   # inteiros: a soma é sempre exata
+capacity = 6</code></pre>
+        </details>
+      </article>
+
+      <article class="dec" id="q2">
+        <header><span class="q">Q2</span><h3>Satisfação e risco inteiros a partir de 1</h3></header>
+        <p class="decided">sᵢ e rᵢ são inteiros, com sᵢ ≥ 1 e rᵢ ≥ 1.</p>
+        <div class="row"><h4>Na prática</h4><p>São notas. Risco 0 diria "não pode dar errado de jeito nenhum", e satisfação 0 diria "ninguém se importa com esse requisito". Os dois casos são estranhos, então começamos em 1. O teto (até 10) foi decidido nas instâncias, na Q14.</p></div>
+        <details><summary>No código</summary>
+<pre><code>satisfaction = [6, 4, 2]
+risk = [5, 2, 1]</code></pre>
+        </details>
+      </article>
+
+      <article class="dec" id="q3">
+        <header><span class="q">Q3</span><h3>Letras do modelo e contagem a partir de 1</h3></header>
+        <p class="decided">Símbolos n, eᵢ, sᵢ, rᵢ e C; no modelo, i vai de 1 a n.</p>
+        <div class="row"><h4>Na prática</h4><p>No papel, o requisito 1 é A. No Python, as listas começam no 0, então e₁ fica em <code>efforts[0]</code>. Basta avisar isso uma vez no README. A letra C para a capacidade é a mais comum nos textos sobre a mochila.</p></div>
+        <details><summary>No código</summary>
+<pre><code>efforts[0]   # é o e₁ do modelo (requisito A)
+efforts[2]   # é o e₃ do modelo (requisito C)</code></pre>
+        </details>
+      </article>
+
+      <article class="dec" id="q4">
+        <header><span class="q">Q4</span><h3>O plano vazio vale como resposta</h3></header>
+        <p class="decided">x = (0, 0, …, 0) é um plano válido.</p>
+        <div class="row"><h4>Na prática</h4><p>"Não lançar nada" gasta 0 horas, tem satisfação 0 e risco 0. Nenhum plano tem risco menor que 0, então o plano vazio sempre aparece na fronteira, como "o mais seguro de todos". Na apresentação, basta explicar por que esse ponto aparece.</p></div>
+        <div class="row"><h4>Por que não proibir</h4><p>O tema não proíbe. Proibir criaria uma restrição a mais (Σ xᵢ ≥ 1), mudaria o problema e daria ao GA mais um tipo de plano inválido para tratar.</p></div>
+        <details><summary>No código</summary>
+<pre><code># Nenhum caso especial: o reparo pode devolver o plano vazio,
+# e o arquivo pode guardar o ponto (0, 0).
+evaluate((0, 0, 0), satisfaction, risk)   # (0, 0)</code></pre>
+        </details>
+      </article>
+
+      <article class="dec" id="q5">
+        <header><span class="q">Q5</span><h3>Todo requisito cabe sozinho</h3></header>
+        <p class="decided">Premissa sobre os dados: eᵢ ≤ C para todo i.</p>
+        <div class="row"><h4>Na prática</h4><p>Um requisito de 10 horas numa equipe de 6 nunca entraria em plano nenhum. Ele não mudaria nenhuma resposta, só deixaria o GA mais lento. Por isso o gerador de instâncias não deixa esse caso acontecer.</p></div>
+        <details><summary>No código</summary>
+<pre><code># No gerador (Q14): se algum requisito não cabe sozinho, sorteia de novo.
+if max(efforts) &lt;= capacity:
+    break</code></pre>
+        </details>
+      </article>
+
+      <article class="dec" id="q6">
+        <header><span class="q">Q6</span><h3>A lista inteira não cabe</h3></header>
+        <p class="decided">Premissa sobre os dados: Σ eᵢ &gt; C.</p>
+        <div class="row"><h4>Na prática</h4><p>Esta soma não tem xᵢ: ela soma todos os requisitos, não um plano. No exemplo, 4 + 3 + 2 = 9 horas pedidas e 6 disponíveis. A empresa pede mais do que a equipe consegue fazer (Σ eᵢ &gt; C), então cada plano escolhe só o que cabe (Σ eᵢ·xᵢ ≤ C). Se tudo coubesse, a capacidade não teria papel, e o tema é uma mochila.</p></div>
+        <details><summary>No código</summary>
+<pre><code># Com C = metade da soma, arredondada para baixo, Σ eᵢ &gt; C sempre vale.
+capacity = sum(efforts) // 2</code></pre>
+        </details>
+      </article>
+    </section>
+
+    <section id="ga" aria-labelledby="t-ga">
+      <div class="lead">
+        <h2 id="t-ga">Camada 2: como o GA enxerga o problema</h2>
+        <p>O GA trabalha com uma população de planos. Cada indivíduo (o nome que a aula usa) é um plano. Antes de escolher qualquer número, é preciso decidir a representação, como comparar planos e quais operadores usar.</p>
+      </div>
+
+      <article class="dec" id="q7">
+        <header><span class="q">Q7</span><h3>O plano é um vetor de bits</h3></header>
+        <p class="decided">O indivíduo é o próprio x: uma sequência de n bits.</p>
+        <div class="row"><h4>Na prática</h4><p>O que o GA manipula é exatamente o que o gerente recebe, sem tradução no meio. O cruzamento de um ponto, visto em aula, funciona direto nesse formato. O custo: um vetor de bits pode estourar as horas, e por isso existe o reparo (Q9 e Q12).</p></div>
+        <div class="row"><h4>Por que não as outras</h4><p>Uma lista dos escolhidos, como [2, 3], muda de tamanho a cada plano e complica o cruzamento. Uma ordem com regra gulosa nunca estoura as horas, mas o GA passaria a mexer na ordem, e não no plano. A ligação entre "GA clássico" e vetor de bits é uma interpretação do nome do tema.</p></div>
+        <details><summary>No código</summary>
+<pre><code># Tupla: não pode ser alterada depois de criada, então
+# mexer no filho nunca altera o pai por acidente.
+plan = (1, 0, 1)</code></pre>
+        </details>
+      </article>
+
+      <article class="dec" id="q8">
+        <header><span class="q">Q8</span><h3>Comparar planos contando dominadores (primeira parte da Q8)</h3></header>
+        <p class="decided">Cada plano recebe o número de planos da população que o dominam. Menos é melhor.</p>
+        <div class="row"><h4>Na prática</h4><p>Um plano domina outro quando é igual ou melhor nos dois objetivos e melhor em pelo menos um. B+C (6, 3) domina A (6, 5): mesma satisfação, risco menor. Na tabela do exemplo, A tem 1 dominador e todos os outros planos válidos têm 0. Zero quer dizer "está na fronteira da população". Assim, cada plano ganha um número só, e o torneio fica igual ao da aula.</p></div>
+        <div class="row"><h4>Por que não as outras</h4><p>Comparar só os dois sorteados daria quase sempre empate, porque a maioria dos pares é incomparável (cada um ganha em um objetivo), e o vencedor sairia no sorteio. Camadas de fronteira são o método do NSGA-II, um algoritmo mais avançado que o "GA clássico" do tema.</p></div>
+        <p class="note">A aula de 13/10/2026 confirmou esta regra: ela se chama dominância fraca. Ver <a href="#q32">Q32</a>.</p>
+        <details><summary>No código</summary>
+<pre><code>def dominates(a, b):
+    """a e b são pares (S, R). S quanto maior melhor; R quanto menor melhor."""
+    return a[0] &gt;= b[0] and a[1] &lt;= b[1] and a != b
+
+def dominator_counts(points):
+    """Para cada ponto, quantos outros pontos o dominam."""
+    return [sum(dominates(q, p) for q in points) for p in points]
+
+dominator_counts([(6, 5), (6, 3), (4, 2)])   # [1, 0, 0]</code></pre>
+        </details>
+      </article>
+
+      <article class="dec" id="sel">
+        <header><span class="q">Q8</span><h3>Seleção por torneio entre dois (segunda parte da Q8)</h3></header>
+        <p class="decided">Sorteiam-se dois planos; vence o que tem menos dominadores. Empate é decidido por sorteio. O tamanho do torneio é um parâmetro, 2 por padrão (<a href="#q69">Q69</a>).</p>
+        <div class="row"><h4>Na prática</h4><p>É o torneio da aula, trocando "maior nota" por "menos dominadores". Para escolher o pai, um torneio; para a mãe, outro. Planos da fronteira vencem mais vezes, então seus pedaços passam mais para os filhos.</p></div>
+        <details><summary>No código</summary>
+<pre><code>def tournament(population, counts, rng):
+    i, j = rng.sample(range(len(population)), 2)
+    if counts[i] != counts[j]:
+        return population[i] if counts[i] &lt; counts[j] else population[j]
+    return population[rng.choice((i, j))]</code></pre>
+        </details>
+      </article>
+
+      <article class="dec" id="q10">
+        <header><span class="q">Q10</span><h3>Cruzamento de um ponto</h3></header>
+        <p class="decided">Sorteia-se um corte; o filho pega o começo de um pai e o resto do outro. O cruzamento acontece com a taxa da <a href="#q68">Q68</a>, 100 % por padrão.</p>
+        <div class="row"><h4>Na prática</h4><p>Pai (1, 0, 1, 0) e mãe (0, 1, 1, 1), com corte depois da posição 2, geram os filhos (1, 0 | 1, 1) e (0, 1 | 1, 0). É o exemplo trabalhado em aula e o mais fácil de explicar na arguição. Requisitos vizinhos na lista tendem a passar juntos, mas a ordem da lista não tem significado no nosso problema.</p></div>
+        <div class="row"><h4>Por que não as outras</h4><p>Dois pontos e uniforme também foram citados em aula e funcionam com bits. Ficam como alternativa para testar, se os experimentos pedirem.</p></div>
+        <details><summary>No código</summary>
+<pre><code>def crossover(dad, mom, rng):
+    cut = rng.randint(1, len(dad) - 1)   # nunca corta nas pontas
+    return dad[:cut] + mom[cut:], mom[:cut] + dad[cut:]</code></pre>
+        </details>
+      </article>
+
+      <article class="dec" id="q11">
+        <header><span class="q">Q11</span><h3>Mutação: inverter um bit sorteado</h3></header>
+        <p class="decided">Com uma certa chance, um bit sorteado do filho se inverte: um requisito entra ou sai.</p>
+        <div class="row"><h4>Na prática</h4><p>É o "mudar o valor de um gene" da aula. O filho (0, 1, 1), se sortear a posição 1, vira (1, 1, 1). A mutação traz para a população requisitos que nenhum dos pais tinha.</p></div>
+        <div class="row"><h4>Por que não as outras</h4><p>Trocar dois bits de lugar nunca muda a quantidade de requisitos do plano. Um plano pequeno nunca viraria um plano grande, e parte da fronteira ficaria fora de alcance.</p></div>
+        <details><summary>No código</summary>
+<pre><code>def mutate(plan, chance, rng):
+    if rng.random() &gt;= chance:
+        return plan
+    i = rng.randrange(len(plan))
+    bits = list(plan)
+    bits[i] = 1 - bits[i]   # 0 vira 1, 1 vira 0
+    return tuple(bits)</code></pre>
+        </details>
+      </article>
+
+      <article class="dec" id="q9">
+        <header><span class="q">Q9</span><h3>Plano que estoura é reparado, uma vez, no fim</h3></header>
+        <p class="decided">Reparo depois da mutação (padrão; penalidade na Q71). Assim, no modo padrão, toda a população é sempre válida.</p>
+        <div class="row"><h4>Na prática</h4><p>No laço da aula, o reparo vem antes da mutação. Só que a mutação pode estourar as horas de novo, como (0, 1, 1) virando (1, 1, 1). Reparar no fim cobre os dois casos de uma vez. Essa mudança de ordem precisa ser justificada na apresentação.</p></div>
+        <div class="row"><h4>Por que não as outras</h4><p>Penalidade, com dois objetivos, exigiria piorar satisfação e risco ao mesmo tempo, e o plano mostraria números que não são os dele. Descartar o filho desperdiça trabalho. Com o reparo, a contagem de dominadores (Q8) só compara planos válidos, sem regra extra.</p></div>
+        <details><summary>No código</summary>
+<pre><code>child = mutate(child, mutation_chance, rng)
+child = repair(child, efforts, capacity, rng)   # sempre por último</code></pre>
+        </details>
+      </article>
+
+      <article class="dec" id="q12">
+        <header><span class="q">Q12</span><h3>O reparo tira requisitos sorteados</h3></header>
+        <p class="decided">Enquanto o plano estourar as horas, sai um requisito sorteado entre os escolhidos.</p>
+        <div class="row"><h4>Na prática</h4><p>(1, 1, 1) pede 9 horas. Se sair B, fica (1, 0, 1) com 6 horas, e cabe. Se sair C, fica (1, 1, 0) com 7 horas, ainda estoura, e sai mais um. O laço sempre termina, porque o plano vazio cabe.</p></div>
+        <div class="row"><h4>Por que não uma regra esperta</h4><p>Com dois objetivos, toda regra esperta escolhe um lado. Tirar o de maior risco empurra a população para os planos seguros; tirar o de pior satisfação por hora empurra para os planos que agradam muito. O sorteio não favorece nenhum lado da fronteira.</p></div>
+        <details><summary>No código</summary>
+<pre><code>def repair(plan, efforts, capacity, rng):
+    bits = list(plan)
+    chosen = [i for i, x in enumerate(bits) if x]
+    used = sum(efforts[i] for i in chosen)
+    while used &gt; capacity:
+        i = chosen.pop(rng.randrange(len(chosen)))
+        bits[i] = 0
+        used -= efforts[i]
+    return tuple(bits)</code></pre>
+        </details>
+      </article>
+    </section>
+
+    <section id="laco" aria-labelledby="t-laco">
+      <div class="lead">
+        <h2 id="t-laco">O laço do algoritmo</h2>
+        <p>Estas decisões não fazem parte da modelagem cobrada no checkpoint. Elas dizem como o GA anda de uma geração para a outra.</p>
+        <ol class="steps">
+          <li>Sortear a população inicial e reparar; no modo penalidade (Q71), não reparar.</li>
+          <li>Colocar no arquivo só os planos válidos e não dominados.</li>
+          <li>Contar os dominadores de cada plano.</li>
+          <li>Torneio para o pai, torneio para a mãe, cruzar (com a taxa da Q68), mutar, reparar; no modo penalidade (Q71), não reparar.</li>
+          <li>Repetir o passo 4 até ter tantos filhos quanto a população.</li>
+          <li>Os filhos substituem os pais; atualizar o arquivo só com os planos válidos.</li>
+          <li>Algum critério de parada mandou parar (Q70; por padrão, 200 gerações, Q19)? Entregar o arquivo. Senão, voltar ao passo 3.</li>
+        </ol>
+      </div>
+
+      <article class="dec" id="q18">
+        <header><span class="q">Q18</span><h3>População inicial com chance sorteada por plano</h3></header>
+        <p class="decided">Para cada plano, sorteia-se uma chance p entre 0 e 1; cada bit vale 1 com chance p. Depois, reparo.</p>
+        <div class="row"><h4>Na prática</h4><p>Com n = 10 e chance fixa de 50%, cerca de 9 em cada 10 planos sorteados ficam com 3 a 7 requisitos, e só cerca de 1 em 100 fica com 0 ou 1. Só que as pontas da fronteira estão nos planos bem pequenos (risco baixo) e nos mais cheios (satisfação alta). Com p sorteado, alguns planos nascem quase vazios e outros quase cheios, e a população começa espalhada.</p></div>
+        <div class="row"><h4>Por que não começar vazio</h4><p>Todos iguais quer dizer zero diversidade: cruzar dois planos vazios só gera outro plano vazio.</p></div>
+        <details><summary>No código</summary>
+<pre><code>def random_plan(n, rng):
+    p = rng.random()   # cada plano tem a sua própria chance
+    return tuple(1 if rng.random() &lt; p else 0 for _ in range(n))</code></pre>
+        </details>
+      </article>
+
+      <article class="dec" id="q19">
+        <header><span class="q">Q19</span><h3>Parar depois de um número fixo de gerações</h3></header>
+        <p class="decided">O GA roda um número fixo de gerações e para. É o critério padrão; os outros estão na <a href="#q70">Q70</a>.</p>
+        <div class="row"><h4>Na prática</h4><p>Com dois objetivos não existe uma nota única para usar como meta. Um número fixo de gerações dá a todas as execuções o mesmo orçamento de trabalho, e assim a comparação entre elas é justa.</p></div>
+        <div class="row"><h4>Por que não "parar quando estabilizar"</h4><p>Acrescentaria mais um número para ajustar ("quantas gerações sem mudar?") e cada execução duraria um tempo diferente.</p></div>
+        <details><summary>No código</summary>
+<pre><code>for _ in range(generations):
+    ...   # uma geração</code></pre>
+        </details>
+      </article>
+
+      <article class="dec" id="q20">
+        <header><span class="q">Q20</span><h3>Um arquivo guarda a fronteira</h3></header>
+        <p class="decided">Uma lista separada da população recebe os planos novos a cada geração e perde os que ficam dominados. No fim, o arquivo é a resposta.</p>
+        <div class="row"><h4>Na prática</h4><p>A população muda o tempo todo. Um plano da fronteira pode aparecer na geração 12 e sumir na 13, se nenhum filho o copiar. O arquivo não esquece. O custo é pequeno: com as faixas da Q14, S vai no máximo até 10·n, e na fronteira cada valor de S tem no máximo um ponto, então o arquivo tem no máximo 10·n + 1 pontos.</p></div>
+        <details><summary>No código</summary>
+<pre><code>def update_archive(archive, plan, point):
+    """archive é um dicionário: par (S, R) -> plano."""
+    if point in archive or any(dominates(q, point) for q in archive):
+        return
+    for q in [q for q in archive if dominates(point, q)]:
+        del archive[q]
+    archive[point] = plan</code></pre>
+        </details>
+      </article>
+
+      <article class="dec" id="q21">
+        <header><span class="q">Q21</span><h3>Os filhos substituem os pais</h3></header>
+        <p class="decided">Substituição geracional pura: a nova geração é formada só pelos filhos.</p>
+        <div class="row"><h4>Na prática</h4><p>Como o arquivo já guarda todo plano bom encontrado, trocar a população inteira não faz a resposta perder nada. O laço fica mais simples, e é o esquema do GA clássico.</p></div>
+        <div class="row"><h4>Por que não elitismo</h4><p>Duas cópias do mesmo plano não dominam uma à outra, então as duas ficariam com zero dominadores. Com elitismo, a população poderia se encher de cópias e perder diversidade. O gatilho da Q29 (o GA não superar a busca aleatória) não disparou, então o elitismo não foi testado.</p></div>
+        <details><summary>No código</summary>
+<pre><code>population = children[:size]   # os pais saem</code></pre>
+        </details>
+      </article>
+
+      <article class="dec" id="q22">
+        <header><span class="q">Q22</span><h3>Um plano por par (S, R) no arquivo</h3></header>
+        <p class="decided">Se dois planos dão os mesmos números, fica o primeiro que apareceu.</p>
+        <div class="row"><h4>Na prática</h4><p>(1, 0, 1, 0) e (0, 1, 0, 1) podem dar os dois S = 6 e R = 3. A fronteira de Pareto é definida pelos números, e o gerente decide pela troca entre satisfação e risco. O preço: ele vê uma opção por ponto e não fica sabendo das alternativas com os mesmos números.</p></div>
+        <details><summary>No código</summary>
+<pre><code># A chave do dicionário é o par (S, R): um ponto, um plano.
+if point in archive:
+    return</code></pre>
+        </details>
+      </article>
+
+      <details>
+        <summary>Ver o laço inteiro no código</summary>
+<pre><code>import random
+
+def add_to_archive(archive, plans, satisfaction, risk):
+    for plan in plans:
+        update_archive(archive, plan, evaluate(plan, satisfaction, risk))
+
+def run_ga(efforts, satisfaction, risk, capacity,
+           size, generations, mutation_chance, seed):
+    rng = random.Random(seed)
+    n = len(efforts)
+    population = [repair(random_plan(n, rng), efforts, capacity, rng)
+                  for _ in range(size)]
+    archive = {}
+    add_to_archive(archive, population, satisfaction, risk)
+    for _ in range(generations):
+        points = [evaluate(p, satisfaction, risk) for p in population]
+        counts = dominator_counts(points)
+        children = []
+        while len(children) &lt; size:
+            dad = tournament(population, counts, rng)
+            mom = tournament(population, counts, rng)
+            for child in crossover(dad, mom, rng):   # cruzamento sempre
+                child = mutate(child, mutation_chance, rng)
+                children.append(repair(child, efforts, capacity, rng))
+        population = children[:size]
+        add_to_archive(archive, population, satisfaction, risk)
+    return archive</code></pre>
+      </details>
+    </section>
+
+    <section id="escolha" aria-labelledby="t-escolha">
+      <div class="lead">
+        <h2 id="t-escolha">Comparar e escolher planos</h2>
+        <p>As duas primeiras decisões vieram da aula de 13/10/2026, sobre modelagem multi-objetivo. A Q32 dá nome à regra que o GA já usava. A Q33 mostra como o gerente sai da fronteira com um plano só. A Q60 veio depois, de uma sugestão do professor: deixar o GA rodar com as duas regras da aula, para compará-las.</p>
+      </div>
+
+      <article class="dec" id="q32">
+        <header><span class="q">Q32</span><h3>A regra do GA é a dominância fraca</h3></header>
+        <p class="decided">Dominância fraca: igual ou melhor nos dois objetivos e melhor em pelo menos um. É a regra da Q8, também chamada dominância de Pareto. A dominância forte, que exige ser melhor nos dois, não é a regra do GA; ela existe só para comparar as duas regras, no experimento da <a href="#q60">Q60</a> e na tela Execução (Q89).</p>
+        <div class="row"><h4>Na prática</h4><p>B+C (6, 3) contra A (6, 5): a satisfação empata e o risco é menor. Pela fraca, B+C domina A. Pela forte, não domina, porque houve empate. Como a satisfação é maximizada e o risco é minimizado, "igual ou melhor" vira S(a) ≥ S(b) para a satisfação e R(a) ≤ R(b) para o risco.</p></div>
+        <div class="row"><h4>Por que não a forte</h4><p>Com a forte, A continuaria na fronteira mesmo perdendo para B+C no risco, e o gerente receberia planos que só empatam. A função da forte só entrou quando passou a ter uso, no experimento da Q60 (YAGNI). O nome <code>dominates</code> continua, e a docstring cita o termo da aula.</p></div>
+        <details><summary>No código</summary>
+<pre><code>def dominates(a, b):
+    """Dominância fraca: a e b são pares (S, R)."""
+    return a[0] &gt;= b[0] and a[1] &lt;= b[1] and a != b
+
+dominates((6, 3), (6, 5))   # True: mesma satisfação, risco menor</code></pre>
+        </details>
+      </article>
+
+      <article class="dec" id="q33">
+        <header><span class="q">Q33</span><h3>O gerente escolhe pelo limite de risco</h3></header>
+        <p class="decided">A saída continua sendo a fronteira. Uma função pura recebe a fronteira e um limite de risco L e devolve o plano de maior satisfação com R ≤ L, ou nada (<code>None</code>) quando nenhum plano cabe no limite.</p>
+        <div class="row"><h4>Na prática</h4><p>A fronteira do exemplo é nenhum (0, 0), C (2, 1), B (4, 2), B+C (6, 3) e A+C (8, 6). Se o gerente aceita risco até 5, recebe B+C; até 6, recebe A+C. Na fronteira não existem duas satisfações iguais, porque o plano de menor risco dominaria o outro. Por isso a resposta é única. Só o arquivo da regra forte (Q60) pode ter empates, e aí vale o de menor risco.</p></div>
+        <div class="row"><h4>Por que não as outras</h4><p>Pesos (uma nota como 0,7·S − 0,3·R) exigiriam colocar S e R na mesma escala e justificar os pesos. O "joelho" da fronteira tem várias definições. O limite responde à pergunta que o gerente faria: quanto risco eu aceito? <code>None</code> é uma resposta, não um erro: o GA pode não ter guardado o plano vazio (Q4), e aí um limite pequeno não encontra plano.</p></div>
+        <details><summary>No código</summary>
+<pre><code>def best_within_risk(front, max_risk):
+    """front é uma lista de pares (S, R) da fronteira."""
+    fits = [p for p in front if p[1] &lt;= max_risk]
+    return max(fits, key=lambda p: p[0], default=None)
+
+best_within_risk([(0, 0), (2, 1), (4, 2), (6, 3), (8, 6)], 5)   # (6, 3)</code></pre>
+        </details>
+      </article>
+
+      <article class="dec" id="q82">
+        <header><span class="q">Q82</span><h3>Os pesos não escolhem todos os planos de Pareto</h3></header>
+        <p class="decided">Um plano é suportado quando é vértice do fecho convexo inferior de (-S, R), os dois objetivos a minimizar. A cadeia monótona de Andrew ordena os pontos por x e y e remove o último ponto enquanto o produto vetorial é ≤ 0. Pontos colineares internos só empatam em um peso e não contam como suportados.</p>
+        <div class="row"><h4>Na prática</h4><p>Das seis rotas da aula, só R1, R2, R4 e R6 são suportadas. Na fronteira exata de n020_i0, 63 dos 76 planos nunca são a única melhor escolha dos pesos. Normalizar cada eixo por um fator positivo não muda os vértices.</p></div>
+        <div class="row"><h4>Por que o limite de risco</h4><p>Um plano num recuo fica acima da reta entre os vizinhos no gráfico de minimização; a reta de uma soma ponderada passa pelos vértices antes de alcançá-lo. O limite L da Q33 alcança qualquer plano da fronteira fraca, inclusive esses: usar seu próprio risco como limite escolhe sua satisfação.</p></div>
+        <details><summary>No código</summary><p><code>pareto.lower_hull_mask(points)</code> e <code>pareto.supported_plans(front)</code> devolvem máscaras na ordem original. A análise gera <code>references_summary.csv</code> para as referências exatas; a tabela e a explicação estão na [07].</p></details>
+      </article>
+
+      <article class="dec" id="q60">
+        <header><span class="q">Q60</span><h3>A regra de dominância é um parâmetro</h3></header>
+        <p class="decided">O GA recebe a regra em <code>GAConfig.dominance</code>: <code>"weak"</code> (padrão, a da Q32) ou <code>"strong"</code> (melhor nos dois objetivos). A regra escolhida vale no torneio (Q8) e no arquivo (Q20).</p>
+        <div class="row"><h4>Na prática</h4><p>Pela forte, A (6, 5) e B+C (6, 3) ficam os dois no arquivo, porque empatam na satisfação, e o conjunto guardado deixa de ser uma escada. Por isso a forte usa um arquivo geral, que compara o plano novo com todos os guardados; a escada da <a href="#q55">Q55</a> continua para a fraca. A força bruta, a linha de comando (<code>--dominance strong</code>) e, desde a Q89, a tela Execução também aceitam a regra.</p></div>
+        <div class="row"><h4>Por que um parâmetro</h4><p>O mesmo laço roda sob cada regra, sem duplicar código, e as mesmas sementes isolam o efeito da regra. A fraca continua o padrão porque dá a fronteira de Pareto, a que o gerente quer. O que se mede com as duas está na Q61, no <code>[04] Plano de experimentos.md</code>.</p></div>
+        <details><summary>No código</summary>
+<pre><code>def strongly_dominates(a, b):
+    """Dominância forte: a e b são pares (S, R)."""
+    return a[0] &gt; b[0] and a[1] &lt; b[1]
+
+strongly_dominates((6, 3), (6, 5))   # False: empate na satisfação
+dominates((6, 3), (6, 5))            # True pela fraca</code></pre>
+        </details>
+      </article>
+    </section>
+
+    <section id="instancias" aria-labelledby="t-inst">
+      <div class="lead">
+        <h2 id="t-inst">Instâncias: os dados de teste</h2>
+        <p>Uma instância é um conjunto completo de dados: a tabela de requisitos e as horas da equipe. O enunciado exige que o próprio grupo gere as instâncias.</p>
+      </div>
+
+      <article class="dec" id="q13">
+        <header><span class="q">Q13</span><h3>Pequenas com gabarito, grandes sem</h3></header>
+        <p class="decided">n = 10, 15 e 20 (com gabarito da força bruta) e n = 50, 100 e 200.</p>
+        <div class="row"><h4>Na prática</h4><p>Nas pequenas, a força bruta testa todos os 2ⁿ planos e encontra a fronteira exata. A Aula 06 chama isso de gabarito: ele mostra o ótimo e permite medir a distância do GA até ele. Com n = 20 são cerca de 1 milhão de planos, e a força bruta em Python levou cerca de 3 s nesta máquina (média de 3 medições, Q27). Nas grandes, a força bruta não alcança, e só o GA responde.</p></div>
+        <details><summary>No código</summary>
+<pre><code>from itertools import product
+
+def exact_front(efforts, satisfaction, risk, capacity):
+    """Força bruta: testa todos os 2ⁿ planos. Só para n pequeno."""
+    archive = {}
+    for plan in product((0, 1), repeat=len(efforts)):
+        if fits(plan, efforts, capacity):
+            update_archive(archive, plan, evaluate(plan, satisfaction, risk))
+    return archive</code></pre>
+        </details>
+      </article>
+
+      <article class="dec" id="q14">
+        <header><span class="q">Q14</span><h3>Faixas de valores e horas pela metade</h3></header>
+        <p class="decided">eᵢ de 1 a 20 horas; sᵢ de 1 a 10; C = ⌊0,5 · Σ eᵢ⌋.</p>
+        <div class="row"><h4>Na prática</h4><p>⌊ ⌋ quer dizer "arredondar para baixo". A equipe consegue fazer mais ou menos metade do que foi pedido, então a premissa Σ eᵢ &gt; C (Q6) vale sempre. Se algum requisito sozinho passar de C (Q5), o gerador sorteia tudo de novo. Outras frações de C ficaram fora dos experimentos da entrega; o gerador as aceita (Q72), e o experimento de cenários (Q79, na [04]) usa 30 % e 70 %.</p></div>
+        <details><summary>No código</summary>
+<pre><code># Os padrões continuam sendo os números da entrega (Q72).
+spec = GeneratorSpec()
+instance = InstanceGenerator(spec).generate(n, random.Random(seed))
+# Primeiro esforços e capacidade; depois satisfação e desvio, por requisito.
+# Se nenhum sorteio servir, dá erro após spec.max_attempts tentativas.</code></pre>
+        </details>
+      </article>
+
+      <article class="dec" id="q15">
+        <header><span class="q">Q15</span><h3>O risco acompanha a satisfação</h3></header>
+        <p class="decided">rᵢ = sᵢ + d, com d sorteado entre −2 e 2, mantido entre 1 e 10. O esforço é sorteado à parte.</p>
+        <div class="row"><h4>Na prática</h4><p>A descrição diz que os requisitos que mais agradam "costumam ser" os mais arriscados. Com s = 8, o risco sai entre 6 e 10. O d cria as exceções que o "costumam" permite. Se tudo fosse sorteado à parte, muitos requisitos seriam bons nos dois objetivos ao mesmo tempo, e a fronteira ficaria pequena e pouco interessante.</p></div>
+        <div class="row"><h4>Por que o esforço fica independente</h4><p>A descrição não fala de nenhuma relação entre esforço e os outros dois. Inventar uma seria acrescentar ao tema algo que ele não diz.</p></div>
+        <details><summary>No código</summary>
+<pre><code>risk = [min(10, max(1, s + rng.randint(-2, 2))) for s in satisfaction]
+# min e max mantêm o risco entre 1 e 10</code></pre>
+        </details>
+      </article>
+
+      <article class="dec" id="q16">
+        <header><span class="q">Q16</span><h3>Três instâncias por tamanho</h3></header>
+        <p class="decided">3 instâncias por tamanho, cada uma com a sua semente: 18 no total.</p>
+        <div class="row"><h4>Na prática</h4><p>Com uma só por tamanho, um resultado poderia vir da sorte daquela tabela, e não do tamanho n. Com três, dá para ver se o comportamento se repete. A semente é um número que fixa o sorteio: com a mesma semente, o gerador produz a mesma tabela, então qualquer pessoa consegue recriar a instância. A força bruta roda só nas 9 pequenas.</p></div>
+        <details><summary>No código</summary>
+<pre><code>sizes = [10, 15, 20, 50, 100, 200]
+seeds = [1, 2, 3]
+instances = {(n, seed): generate(n, seed) for n in sizes for seed in seeds}</code></pre>
+        </details>
+      </article>
+
+      <article class="dec" id="q72">
+        <header><span class="q">Q72</span><h3>Gerador programático e parametrizável</h3></header>
+        <p class="decided">O gerador é uma classe com os números da Q14 e da Q15 como padrões (GeneratorSpec). Ele aceita outras faixas e outras frações de C e desiste depois de max_attempts sorteios. Com a mesma semente, mudar só a faixa do desvio mantém os esforços. Mudar só a fração muda só C quando a primeira tentativa de esforços serve nas duas frações; se uma tentativa for descartada, o gerador sorteia todos os esforços de novo.</p>
+        <div class="row"><h4>Validação</h4><p>As faixas são pares ordenados de inteiros; esforço, satisfação e risco começam em 1 ou mais. A fração fica estritamente entre 0 e 1 e o limite de tentativas é inteiro positivo. Configurações JSON desconhecidas são recusadas.</p></div>
+        <details><summary>No código</summary><pre><code>spec = GeneratorSpec(capacity_ratio=0.3)
+instance = InstanceGenerator(spec).generate(30, random.Random(300))</code></pre></details>
+      </article>
+
+      <article class="dec" id="q73">
+        <header><span class="q">Q73</span><h3>Conjuntos de instâncias em JSONL</h3></header>
+        <p class="decided"><code>InstanceRecord</code> é um registro imutável; <code>InstanceSet</code> mantém uma tupla de registros do mesmo conjunto, com nomes únicos. O JSONL usa UTF-8, <code>json.dumps</code> com <code>ensure_ascii=False</code> e <code>separators=(&quot;,&quot;, &quot;:&quot;)</code>, as chaves na ordem da tabela abaixo e LF no final de cada linha. A semente é <code>seed_offset + 10*n + i</code>; tamanhos inteiros distintos <code>&gt;= 2</code> são ordenados do menor para o maior e <code>per_size</code> vai de 1 a 10. <code>save</code> devolve o SHA-256 dos bytes; <code>load</code> informa arquivo e linha dos erros; <code>verify</code> regenera cada registro com semente e gerador. O comando lê só <code>instance_sets</code>, usa caminhos relativos ao diretório de execução, reconhece conteúdo idêntico e recusa sobrescrever conteúdo diferente.</p>
+        <div class="table-wrap"><table><thead><tr><th>Chave</th><th>Significado</th></tr></thead><tbody><tr><td><code>schema</code></td><td>Versão 1 do formato.</td></tr><tr><td><code>set</code></td><td>Nome do conjunto, igual em todas as linhas.</td></tr><tr><td><code>name</code></td><td>Nome único no padrão <code>n{n:03d}_i{i}</code>.</td></tr><tr><td><code>n</code></td><td>Número de requisitos, igual ao tamanho da lista.</td></tr><tr><td><code>seed</code></td><td>Semente inteira, ou <code>null</code> para dados feitos à mão.</td></tr><tr><td><code>generator</code></td><td><code>GeneratorSpec.to_dict()</code>, ou <code>null</code> para dados feitos à mão.</td></tr><tr><td><code>capacity</code></td><td>Horas disponíveis da equipe, <code>C</code>.</td></tr><tr><td><code>requirements</code></td><td>Lista de <code>[esforço, satisfação, risco]</code>.</td></tr></tbody></table></div>
+        <p><code>InstanceSetSpec</code> recusa chaves desconhecidas. Os campos <code>name</code>, <code>file</code> e <code>sizes</code> são obrigatórios; <code>per_size</code> assume 1, <code>seed_offset</code> assume 0 e <code>generator</code> vazio usa os padrões da Q72. O caminho é relativo ao diretório de execução. Conjuntos vazios são recusados, pois não conteriam uma linha com seu nome. Os 18 JSONs da entrega permanecem iguais.</p>
+      </article>
+    </section>
+
+    <section id="parametros" aria-labelledby="t-param">
+      <div class="lead">
+        <h2 id="t-param">Parametrização: os números do GA</h2>
+        <p>A modelagem decide as peças. A parametrização decide os números que regulam essas peças.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Parâmetro</th><th>Valor</th><th>O que quer dizer na prática</th></tr></thead>
+          <tbody>
+            <tr><td>População</td><td class="mono">100 planos</td><td>Cada geração tem 100 planos, e o laço gera 100 filhos para substituí-los.</td></tr>
+            <tr><td>Gerações</td><td class="mono">200 (máximo, Q19)</td><td>100 planos iniciais + 200 × 100 filhos = 20.100 planos avaliados por execução. Esse é o orçamento de trabalho de cada execução.</td></tr>
+            <tr><td>Taxa de mutação</td><td class="mono">50 % (Q11)</td><td>Em média, metade dos filhos ganha um bit invertido. A força disso muda com n: com n = 10, um bit é 10% do plano; com n = 200, é 0,5%.</td></tr>
+            <tr><td>Taxa de cruzamento</td><td class="mono">100 % (Q68)</td><td>Todo par de pais gera dois filhos recombinados. Se os dois pais forem iguais, os filhos saem iguais a eles.</td></tr>
+            <tr><td>Torneio</td><td class="mono">2 planos (Q69)</td><td>Cada pai sai de um torneio entre dois planos sorteados.</td></tr>
+            <tr><td>Parada</td><td class="mono">só o limite de gerações (Q70, Q76, Q78); nas grandes, 1.000 avaliações por requisito (Q85)</td><td>O orçamento de avaliações, a estagnação, a lacuna do limite superior e o orçamento por requisito ficam desligados; ligados, o laço pode parar antes das 200 gerações. Nos experimentos com n ≥ 50, o orçamento passa a ser 100 + 1.000 · n avaliações (Q85).</td></tr>
+            <tr><td>Inviáveis</td><td class="mono">reparo (Q9); penalidade opcional (Q71)</td><td>No modo penalidade, o arquivo ainda recebe apenas planos válidos.</td></tr>
+            <tr><td>Execuções por instância</td><td class="mono">10</td><td>Cada execução usa uma semente diferente. 18 instâncias × 10 execuções = 180 execuções. Uma execução só pode ter dado sorte ou azar; dez mostram a variação.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <details><summary>No código</summary>
+<pre><code>for (n, instance_seed), data in instances.items():
+    efforts, satisfaction, risk, capacity = data
+    for run_seed in range(10):   # 10 execuções por instância
+        front = run_ga(efforts, satisfaction, risk, capacity,
+                       size=100, generations=200,
+                       mutation_chance=0.5, seed=run_seed)</code></pre>
+      </details>
+    </section>
+
+    <section id="estrutura" aria-labelledby="t-estrutura">
+      <div class="lead">
+        <h2 id="t-estrutura">Onde cada decisão fica no código</h2>
+        <p>O pacote <code>src/knapsack_ga/</code> implementa estas decisões. A docstring de cada módulo cita a decisão que o justifica, e cada função ou classe que implementa uma decisão específica também a cita. As escolhas abaixo apareceram ao escrever o código; elas não mudam o modelo.</p>
+        <p>A estrutura do repositório, com o motivo de cada pasta e de cada arquivo, está em <a href="../context.md">context.md</a>.</p>
+      </div>
+
+      <article class="dec" id="q41">
+        <header><span class="q">Q41</span><h3>O laço pode ser observado</h3></header>
+        <p class="decided"><code>run_ga</code> aceita <code>on_generation(geração, população, arquivo)</code>, chamada no fim de cada geração, inclusive a 0.</p>
+        <div class="row"><h4>Na prática</h4><p>A interface usa essa função para guardar cada geração e depois reproduzir a evolução. Os experimentos não a usam. Ela só observa: com a mesma semente, o arquivo sai igual com ou sem ela.</p></div>
+      </article>
+
+      <article class="dec" id="q53">
+        <header><span class="q">Q53</span><h3>Números impossíveis são recusados</h3></header>
+        <p class="decided"><code>GAConfig</code> recusa população menor que 2, gerações negativas, chance de mutação fora de 0 a 1, taxa de cruzamento fora de 0 a 1 (Q68), torneio fora de 2 até a população (Q69), orçamento de avaliações menor que a população, estagnação menor que 1 (Q70), peso da penalidade que não seja um número finito maior que 0 (Q71), lacuna do limite fora de 0 a 1 (Q76) e qualquer número <code>nan</code>.</p>
+        <div class="row"><h4>Na prática</h4><p>O torneio sorteia dois planos diferentes, então uma população de 1 plano não funciona. A interface e a linha de comando deixam o usuário digitar esses números, e o erro aparece antes de rodar.</p></div>
+      </article>
+
+      <article class="dec" id="q54">
+        <header><span class="q">Q54</span><h3>Pelo menos 2 requisitos</h3></header>
+        <p class="decided">O gerador recusa instâncias com menos de 2 requisitos.</p>
+        <div class="row"><h4>Na prática</h4><p>Com um requisito de 8 h, C = ⌊8/2⌋ = 4 e o requisito não cabe sozinho: a Q5 nunca valeria, e o gerador sortearia para sempre. Por isso toda instância tem pelo menos 2 requisitos, e o cruzamento sempre tem onde cortar.</p></div>
+      </article>
+
+      <article class="dec" id="q55">
+        <header><span class="q">Q55</span><h3>O arquivo é uma escada</h3></header>
+        <p class="decided">Em ordem de risco crescente, a satisfação da fronteira também cresce. Um plano novo é comparado por busca binária, sem olhar o arquivo inteiro.</p>
+        <div class="row"><h4>Na prática</h4><p>Na fronteira (0, 0), (2, 1), (4, 2), (6, 3), (8, 6), um plano com risco 4 só precisa ser comparado com o degrau de risco 3: se ele tiver mais que 6 de satisfação, entra. Um teste confere que o resultado é o mesmo de comparar todos contra todos.</p></div>
+      </article>
+
+      <article class="dec" id="q62">
+        <header><span class="q">Q62</span><h3>Os números do GA existem uma vez</h3></header>
+        <p class="decided">População 100, 200 gerações e mutação de 50 % são os padrões de <code>GAConfig</code>, e só existem ali. Os experimentos, a linha de comando e a API leem esses padrões.</p>
+        <div class="row"><h4>Na prática</h4><p><code>settings.GA_CONFIG</code> é <code>GAConfig()</code>, e o orçamento da busca aleatória sai da mesma conta: 100 × (200 + 1) = 20.100 planos. Os padrões da execução avulsa (n = 20, semente da instância 1, semente da execução 0) ficam em <code>cli.py</code>, e a API os importa.</p></div>
+        <div class="row"><h4>Por que num lugar só</h4><p>Antes, os mesmos números estavam escritos em quatro arquivos. Uma cópia desatualizada quebraria a Q25 (o mesmo orçamento para o GA e para o sorteio) sem aviso e deixaria a interface com números diferentes dos experimentos.</p></div>
+      </article>
+
+      <article class="dec" id="q67">
+        <header><span class="q">Q67</span><h3>O GA é um objeto</h3></header>
+        <p class="decided"><code>GeneticAlgorithm</code> recebe as peças no construtor (<code>RandomInitializer</code>, <code>TournamentSelection</code>, <code>OnePointCrossover</code>, <code>BitFlipMutation</code> e um <code>ConstraintHandler</code>: <code>RepairHandler</code>, que usa <code>RandomRepair</code>, ou <code>PenaltyHandler</code>, da Q71), e cada peça guarda os seus parâmetros. <code>Instance</code> avalia e valida os planos. Há interface abstrata só onde existe mais de uma implementação (critérios de parada, Q70; tratamento de inviáveis, Q71).</p>
+        <div class="row"><h4>Na prática</h4><p><code>GeneticAlgorithm(config).run(instância, rng)</code> devolve um <code>GAResult</code>: o arquivo e os números do laço (gerações feitas, planos avaliados, última geração em que o arquivo mudou, motivo da parada, tamanho do arquivo em cada geração e planos inválidos em cada população, Q71). <code>run_ga</code> continua como fachada de uma linha que devolve só o arquivo. Um teste troca o cruzamento ou a mutação por uma peça de teste sem mexer no laço.</p></div>
+        <div class="row"><h4>Por que assim</h4><p>O enunciado (Seção 4) avalia SOLID e YAGNI, e a lâmina 16 das Aulas 13 a 15 separa o modelo, o algoritmo com os seus parâmetros e o experimento. Trocar uma peça não exige mexer no laço (princípio aberto/fechado). A mudança é só de forma: o teste de regressão (Q66) prova que as fronteiras não mudaram.</p></div>
+      </article>
+
+      <article class="dec" id="q68">
+        <header><span class="q">Q68</span><h3>Taxa de cruzamento</h3></header>
+        <p class="decided"><code>OnePointCrossover</code> tem a taxa <code>rate</code> (<code>GAConfig.crossover_rate</code>, padrão 1, de 0 a 1): com chance 1 − <code>rate</code>, os pais passam sem corte.</p>
+        <div class="row"><h4>Na prática</h4><p>Com <code>rate = 1</code>, o padrão, todo par é cruzado e nenhum sorteio novo acontece, então as fronteiras da entrega não mudam. Com <code>rate = 0,3</code>, cerca de 30 % dos pares são cruzados. Na linha de comando: <code>--crossover 0.8</code>.</p></div>
+        <div class="row"><h4>Por que assim</h4><p>A taxa de cruzamento precisava ser parametrizável (pedido de 27/10/2026). Só sortear quando <code>rate &lt; 1</code> mantém a sequência do <code>rng</code> do GA da entrega.</p></div>
+      </article>
+
+      <article class="dec" id="q69">
+        <header><span class="q">Q69</span><h3>Tamanho do torneio</h3></header>
+        <p class="decided"><code>TournamentSelection</code> tem o tamanho <code>size</code> (<code>GAConfig.tournament_size</code>, padrão 2, de 2 até a população): sorteia <code>size</code> planos diferentes, vence o de menos dominadores, e o empate é sorteado entre os empatados.</p>
+        <div class="row"><h4>Na prática</h4><p>Com o torneio do tamanho da população, sempre vence o plano com menos dominadores. Com <code>size = 2</code>, os sorteios são os de antes: o empate usa um <code>rng.random()</code>, e <code>int(r · 2)</code> vale 0 quando r &lt; 0,5. Na linha de comando: <code>--tournament 3</code>.</p></div>
+        <div class="row"><h4>Por que assim</h4><p>Um torneio maior aumenta a pressão de seleção: os planos da fronteira da população vencem mais vezes. O tamanho vira um parâmetro para a análise de sensibilidade.</p></div>
+      </article>
+
+      <article class="dec" id="q70">
+        <header><span class="q">Q70</span><h3>Critérios de parada</h3></header>
+        <p class="decided">Antes de cada geração, o laço monta um <code>GAState</code> e pergunta aos critérios de <code>GAConfig.stop_criteria()</code> se deve parar: <code>MaxGenerations</code> (sempre ligado), <code>MaxEvaluations</code> (orçamento de planos avaliados) e <code>Stagnation</code> (gerações sem o arquivo mudar). Vale o primeiro que mandar parar.</p>
+        <div class="row"><h4>Na prática</h4><p>Com população 10 e orçamento de 55, o laço para depois da geração 4, com 50 planos avaliados: mais uma geração passaria do orçamento. O motivo vai para <code>GAResult.stop_reason</code>, e a linha de comando o imprime: <code>Parada: geração 50, orçamento de avaliações, 5100 planos avaliados</code>. Nenhum critério sorteia nada.</p></div>
+        <div class="row"><h4>Por que assim</h4><p>A Aula 04 cita meta atingida, estagnação e orçamento. Com dois objetivos não há nota única para usar como meta (Q19), mas orçamento e estagnação cabem. Cada critério é uma classe com a mesma interface (<code>StopCriterion</code>), então um critério novo, como o "perto do limite" da #46, não exige mexer no laço.</p></div>
+      </article>
+
+      <article class="dec" id="q71">
+        <header><span class="q">Q71</span><h3>Penalidade como alternativa ao reparo</h3></header>
+        <p class="decided"><code>GAConfig.penalty</code> é <code>None</code> no reparo padrão; com peso λ maior que zero, um plano que passa da capacidade recebe, para a seleção, satisfação <code>S − λ·x</code> e risco <code>R + λ·x</code>, onde <code>x</code> é o excesso de horas.</p>
+        <div class="row"><h4>Na prática</h4><p>O plano inviável continua na população, sem reparo nem sorteio extra, mas não entra no arquivo. Assim, a resposta final continua viável.</p></div>
+        <div class="row"><h4>Por que assim</h4><p>O reparo preserva o comportamento existente. A penalidade é uma alternativa que a análise de sensibilidade compara, sem duplicar o laço: <code>RepairHandler</code> e <code>PenaltyHandler</code> implementam a mesma interface.</p></div>
+      </article>
+
+      <article class="dec" id="q85">
+        <header><span class="q">Q85</span><h3>Orçamento das instâncias grandes</h3></header>
+        <p class="decided">Nos experimentos com n ≥ 50, o GA usa 1.000 avaliações por requisito: 100 + 1.000 · n avaliações, em vez das 20.100 fixas. Com n ≤ 20 e nos padrões do código, a parametrização continua a da Q19 e da Q62.</p>
+        <div class="row"><h4>Na prática</h4><p>Com n = 200, o GA avalia 200.100 planos em vez de 20.100. Nas instâncias de calibração, o acerto contra a fronteira exata subiu de 3 % para 22 %, e cada execução passou de cerca de 2 s para cerca de 24 s. A entrega com esse orçamento rodou na #79: com n = 200, o acerto do GA contra a fronteira exata foi de 18,0 % a 20,8 %, contra 1,0 % a 3,9 % na entrega de 26/10.</p></div>
+        <div class="row"><h4>Por que assim</h4><p>Com o mesmo número de passos para n = 10 e para n = 200, o GA fica longe do ótimo nas grandes. Com a mesma semente, mais orçamento nunca piora o arquivo, e o gatilho fixado antes de rodar passou nos três tamanhos: nenhuma perda e lacuna de satisfação menor em todos.</p></div>
+      </article>
+
+      <article class="dec" id="q83">
+        <header><span class="q">Q83</span><h3>Uma pasta por funcionalidade</h3></header>
+        <p class="decided">O pacote é organizado por funcionalidade: <code>problem/</code>, <code>instances/</code>, <code>pareto/</code>, <code>ga/</code>, <code>references/</code> e <code>experiment/</code>. Cada pasta tem um <code>__init__.py</code> que declara a API pública em <code>__all__</code>. Fora da pasta, só se importa do pacote dela: <code>from knapsack_ga.ga import GAConfig</code>, nunca <code>from knapsack_ga.ga.config import GAConfig</code>.</p>
+        <div class="row"><h4>Na prática</h4><p>Os testes ficam em <code>tests/&lt;funcionalidade&gt;/</code>, e o <code>context.md</code> da raiz tem uma seção por pasta. Quem pega uma issue lê a seção da pasta e não precisa abrir o resto do código. As dependências seguem a tabela abaixo, e <code>tests/test_architecture.py</code> confere as regras.</p></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Funcionalidade</th><th>Pode importar</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">problem</td><td>nenhuma outra</td></tr>
+              <tr><td class="mono">instances</td><td class="mono">problem</td></tr>
+              <tr><td class="mono">pareto</td><td class="mono">problem</td></tr>
+              <tr><td class="mono">ga</td><td class="mono">problem, pareto</td></tr>
+              <tr><td class="mono">references</td><td class="mono">problem, pareto, ga</td></tr>
+              <tr><td class="mono">experiment</td><td>todas as anteriores</td></tr>
+              <tr><td class="mono">cli.py, app/, experiments/, study/, tests/</td><td>todas</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="row"><h4>Por que assim</h4><p>O enunciado (Seção 4) avalia a "estrutura de pacotes e módulos coerente com a modelagem do problema", e a lâmina 16 das Aulas 13 a 15 diz que "as pastas separam o que muda por motivos diferentes". A tabela evita ciclos e impede que o GA chame a força bruta. A reorganização só moveu código: a mesma semente grava a mesma fronteira de antes.</p></div>
+      </article>
+    </section>
+
+    <footer>
+      <p>Fontes: descrição do tema X05 (<code>dev-docs/[01]</code>), enunciado do projeto (seções 3.1 e 3.2), resumo da Aula 06 (as quatro partes de um modelo), resumo das Aulas 11 e 12 (as seis decisões do GA), anotações da aula de 13/10/2026 (dominância forte e fraca, escolha de um plano).</p>
+      <p>Os esboços em Python mostram a ideia de cada decisão. Eles não foram executados e não são o código do repositório.</p>
+    </footer>
+  </div>
+
+  <!-- ===================== ABA: TESTAR ===================== -->
+  <div class="panel" id="panel-testar" role="tabpanel" aria-labelledby="tab-testar" hidden>
+    <section aria-labelledby="t-testar">
+      <div class="lead">
+        <h2 id="t-testar">Testar a modelagem</h2>
+        <p>Esta aba gera uma instância com as regras das Q13 a Q15, roda o GA com todas as decisões acima e, quando n ≤ 20, compara o resultado com a fronteira exata da força bruta. É o mesmo teste que os experimentos vão fazer, numa execução só.</p>
+      </div>
+
+      <form class="lab" id="test-form" novalidate>
+        <div class="form">
+          <div class="field">
+            <label for="t-n">Requisitos (n)</label>
+            <select id="t-n">
+              <option value="10">10 (com gabarito)</option>
+              <option value="15">15 (com gabarito)</option>
+              <option value="20" selected>20 (com gabarito)</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+              <option value="200">200</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="t-iseed">Semente da instância</label>
+            <input id="t-iseed" type="number" value="1" min="0" step="1">
+          </div>
+          <div class="field">
+            <label for="t-gseed">Semente da execução</label>
+            <input id="t-gseed" type="number" value="1" min="0" step="1">
+          </div>
+          <div class="field">
+            <label for="t-pop">População</label>
+            <input id="t-pop" type="number" value="100" min="2" step="1">
+          </div>
+          <div class="field">
+            <label for="t-gen">Gerações</label>
+            <input id="t-gen" type="number" value="200" min="1" step="1">
+          </div>
+          <div class="field">
+            <label for="t-mut">Chance de mutação (%)</label>
+            <input id="t-mut" type="number" value="50" min="0" max="100" step="1">
+          </div>
+        </div>
+        <div><button class="run" type="submit">Rodar o GA</button></div>
+        <p class="error" id="t-error" hidden></p>
+
+        <div class="stats" aria-live="polite">
+          <div><small>Fronteira exata (força bruta)</small><b id="s-exact">-</b></div>
+          <div><small>Pontos no arquivo do GA</small><b id="s-ga">-</b></div>
+          <div><small>Pontos exatos que o GA achou</small><b id="s-hit">-</b></div>
+          <div><small>Pontos do GA fora da fronteira exata</small><b id="s-miss">-</b></div>
+        </div>
+        <p class="verdict" id="s-verdict"></p>
+
+        <div class="legend">
+          <span><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="#16201e" stroke-width="1.5"/></svg>fronteira exata</span>
+          <span><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="4" fill="#1f5bb8"/></svg>arquivo do GA</span>
+          <span class="muted">Ponto azul dentro do anel: o GA achou aquele ponto.</span>
+        </div>
+        <div class="chart-wrap"><svg id="chart" viewBox="0 0 640 380" role="img" aria-label="Gráfico de satisfação por risco"></svg></div>
+
+        <details>
+          <summary>Ver a instância gerada</summary>
+          <p class="note" id="inst-summary" style="margin-top:10px"></p>
+          <div class="table-wrap" style="margin-top:10px">
+            <table class="nowrap">
+              <thead><tr><th>i</th><th>eᵢ (h)</th><th>sᵢ</th><th>rᵢ</th></tr></thead>
+              <tbody id="inst-rows"></tbody>
+            </table>
+          </div>
+        </details>
+
+        <details>
+          <summary>Ver os planos da fronteira do GA</summary>
+          <div class="table-wrap" style="margin-top:10px">
+            <table class="nowrap">
+              <thead><tr><th>S</th><th>R</th><th>Horas</th><th>Requisitos no plano</th><th>Exato?</th></tr></thead>
+              <tbody id="front-rows"></tbody>
+            </table>
+          </div>
+        </details>
+      </form>
+
+      <div class="lead">
+        <h3>Como ler o resultado</h3>
+        <ul class="plain">
+          <li>Cada ponto é um plano: o eixo horizontal é o risco R, o vertical é a satisfação S. Quanto mais para cima e para a esquerda, melhor.</li>
+          <li>Um ponto do GA fora da fronteira exata está dominado por algum ponto exato que o GA não encontrou.</li>
+          <li>Mude a semente da execução para ver a variação entre execuções. É por isso que os experimentos fazem 10 execuções por instância.</li>
+          <li>O ponto (0, 0) é o plano vazio (Q4). Ele aparece sempre.</li>
+        </ul>
+        <p class="note">Esta aba sorteia com o gerador de números do JavaScript, e não com o <code>random.Random</code> do Python. Por isso, a mesma semente gera aqui uma instância diferente da que o código em Python vai gerar. As regras do sorteio são as mesmas.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+  (function () {
+    /* ---------- Abas ---------- */
+    var tabs = [document.getElementById("tab-decisoes"), document.getElementById("tab-testar")];
+    var panels = [document.getElementById("panel-decisoes"), document.getElementById("panel-testar")];
+    function selectTab(index) {
+      tabs.forEach(function (t, i) {
+        var on = i === index;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+        panels[i].hidden = !on;
+      });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { selectTab(i); });
+      t.addEventListener("keydown", function (ev) {
+        if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") {
+          var next = (i + 1) % tabs.length;
+          selectTab(next);
+          tabs[next].focus();
+        }
+      });
+    });
+    if (location.hash === "#testar") { selectTab(1); }
+
+    /* ---------- Exemplo A, B, C ---------- */
+    var reqs = [{ e: 4, s: 6, r: 5 }, { e: 3, s: 4, r: 2 }, { e: 2, s: 2, r: 1 }];
+    var verdicts = {
+      "000": "Na fronteira. É o plano vazio (Q4): satisfação 0 e risco 0, o mais seguro de todos.",
+      "001": "Na fronteira. Nenhum outro plano válido tem satisfação 2 ou mais com risco 1 ou menos.",
+      "010": "Na fronteira. Para ganhar mais satisfação, é preciso aceitar mais risco.",
+      "011": "Na fronteira. Domina o plano A: mesma satisfação, risco menor.",
+      "100": "Cabe nas horas, mas é dominado por B+C: mesma satisfação (6), risco maior (5 contra 3).",
+      "101": "Na fronteira. É o plano de maior satisfação e usa as 6 horas inteiras.",
+      "110": "Estoura as horas (7 de 6). O reparo (Q12) tiraria A ou B, por sorteio.",
+      "111": "Estoura as horas (9 de 6). O reparo (Q12) tiraria requisitos sorteados até caber."
+    };
+    var bits = [0, 1, 1];
+    var buttons = [0, 1, 2].map(function (i) { return document.getElementById("sw-" + i); });
+    var exRows = document.querySelectorAll("#ex-rows tr");
+    function renderExample() {
+      var h = 0, s = 0, r = 0;
+      bits.forEach(function (b, i) {
+        if (b) { h += reqs[i].e; s += reqs[i].s; r += reqs[i].r; }
+        buttons[i].setAttribute("aria-pressed", b ? "true" : "false");
+      });
+      var key = bits.join("");
+      document.getElementById("o-x").textContent = "(" + bits.join(", ") + ")";
+      document.getElementById("o-h").textContent = h + " de 6";
+      document.getElementById("o-s").textContent = s;
+      document.getElementById("o-r").textContent = r;
+      var v = document.getElementById("o-v");
+      v.textContent = verdicts[key];
+      v.classList.toggle("bad", h > 6);
+      exRows.forEach(function (row) {
+        row.classList.toggle("current", row.getAttribute("data-key") === key);
+      });
+    }
+    buttons.forEach(function (btn, i) {
+      btn.addEventListener("click", function () { bits[i] = 1 - bits[i]; renderExample(); });
+    });
+    renderExample();
+
+    /* ---------- Modelo e GA (mesmas decisões dos esboços em Python) ---------- */
+    function makeRng(seed) {
+      // mulberry32: gerador simples com semente
+      var a = seed >>> 0;
+      return function () {
+        a = (a + 0x6D2B79F5) | 0;
+        var t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    function randint(rng, lo, hi) { return lo + Math.floor(rng() * (hi - lo + 1)); }
+
+    // Q13 a Q15: gerador de instâncias
+    function generate(n, seed) {
+      var rng = makeRng(seed);
+      var efforts, capacity;
+      do {
+        efforts = [];
+        for (var i = 0; i < n; i++) efforts.push(randint(rng, 1, 20));
+        capacity = Math.floor(efforts.reduce(function (a, b) { return a + b; }, 0) / 2);
+      } while (Math.max.apply(null, efforts) > capacity);
+      var sat = [], risk = [];
+      for (var j = 0; j < n; j++) sat.push(randint(rng, 1, 10));
+      for (var k = 0; k < n; k++) risk.push(Math.min(10, Math.max(1, sat[k] + randint(rng, -2, 2))));
+      return { n: n, e: efforts, s: sat, r: risk, C: capacity };
+    }
+
+    function evaluate(plan, inst) {
+      var s = 0, r = 0, h = 0;
+      for (var i = 0; i < plan.length; i++) {
+        if (plan[i]) { s += inst.s[i]; r += inst.r[i]; h += inst.e[i]; }
+      }
+      return { s: s, r: r, h: h };
+    }
+    function dominates(a, b) {
+      return a.s >= b.s && a.r <= b.r && (a.s !== b.s || a.r !== b.r);
+    }
+    function dominatorCounts(points) {
+      return points.map(function (p) {
+        var c = 0;
+        for (var i = 0; i < points.length; i++) if (dominates(points[i], p)) c++;
+        return c;
+      });
+    }
+    // Q18
+    function randomPlan(n, rng) {
+      var p = rng(), plan = [];
+      for (var i = 0; i < n; i++) plan.push(rng() < p ? 1 : 0);
+      return plan;
+    }
+    // Q9 e Q12
+    function repair(plan, inst, rng) {
+      var bits = plan.slice(), chosen = [], used = 0;
+      for (var i = 0; i < bits.length; i++) if (bits[i]) { chosen.push(i); used += inst.e[i]; }
+      while (used > inst.C) {
+        var idx = chosen.splice(Math.floor(rng() * chosen.length), 1)[0];
+        bits[idx] = 0;
+        used -= inst.e[idx];
+      }
+      return bits;
+    }
+    // Q8: torneio entre dois, menos dominadores vence
+    function tournament(pop, counts, rng) {
+      var i = Math.floor(rng() * pop.length);
+      var j = Math.floor(rng() * (pop.length - 1));
+      if (j >= i) j++;
+      if (counts[i] !== counts[j]) return counts[i] < counts[j] ? pop[i] : pop[j];
+      return rng() < 0.5 ? pop[i] : pop[j];
+    }
+    // Q10
+    function crossover(dad, mom, rng) {
+      var cut = randint(rng, 1, dad.length - 1);
+      return [dad.slice(0, cut).concat(mom.slice(cut)), mom.slice(0, cut).concat(dad.slice(cut))];
+    }
+    // Q11
+    function mutate(plan, chance, rng) {
+      if (rng() >= chance) return plan;
+      var bits = plan.slice(), i = Math.floor(rng() * bits.length);
+      bits[i] = 1 - bits[i];
+      return bits;
+    }
+    // Q20 e Q22: arquivo com um plano por par (S, R)
+    function updateArchive(archive, plan, pt) {
+      var key = pt.s + "," + pt.r;
+      if (archive.has(key)) return;
+      var dominated = false;
+      archive.forEach(function (q) { if (dominates(q.pt, pt)) dominated = true; });
+      if (dominated) return;
+      archive.forEach(function (q, k) { if (dominates(pt, q.pt)) archive.delete(k); });
+      archive.set(key, { pt: pt, plan: plan });
+    }
+    function runGA(inst, size, generations, chance, seed) {
+      var rng = makeRng(seed), archive = new Map(), pop = [];
+      for (var i = 0; i < size; i++) pop.push(repair(randomPlan(inst.n, rng), inst, rng));
+      pop.forEach(function (p) { updateArchive(archive, p, evaluate(p, inst)); });
+      for (var g = 0; g < generations; g++) {
+        var counts = dominatorCounts(pop.map(function (p) { return evaluate(p, inst); }));
+        var children = [];
+        while (children.length < size) {
+          var dad = tournament(pop, counts, rng), mom = tournament(pop, counts, rng);
+          crossover(dad, mom, rng).forEach(function (child) {   // cruzamento sempre
+            children.push(repair(mutate(child, chance, rng), inst, rng));
+          });
+        }
+        pop = children.slice(0, size);                            // Q21: geracional pura
+        pop.forEach(function (p) { updateArchive(archive, p, evaluate(p, inst)); });
+      }
+      return archive;
+    }
+
+    // Força bruta (n ≤ 20): percorre os 2ⁿ planos em código de Gray,
+    // trocando um bit por passo, e guarda o menor risco para cada satisfação.
+    function exactFront(inst) {
+      var n = inst.n, maxS = inst.s.reduce(function (a, b) { return a + b; }, 0);
+      var minR = new Array(maxS + 1).fill(Infinity);
+      var S = 0, R = 0, E = 0, cur = new Array(n).fill(0);
+      minR[0] = 0;
+      var total = Math.pow(2, n);
+      for (var i = 1; i < total; i++) {
+        var k = 31 - Math.clz32(i & -i);
+        if (cur[k]) { cur[k] = 0; S -= inst.s[k]; R -= inst.r[k]; E -= inst.e[k]; }
+        else { cur[k] = 1; S += inst.s[k]; R += inst.r[k]; E += inst.e[k]; }
+        if (E <= inst.C && R < minR[S]) minR[S] = R;
+      }
+      var front = [], best = Infinity;
+      for (var s = maxS; s >= 0; s--) {
+        if (minR[s] < best) { front.push({ s: s, r: minR[s] }); best = minR[s]; }
+      }
+      return front;
+    }
+
+    /* ---------- Gráfico ---------- */
+    var SVGNS = "http://www.w3.org/2000/svg";
+    function el(name, attrs, text) {
+      var node = document.createElementNS(SVGNS, name);
+      Object.keys(attrs).forEach(function (k) { node.setAttribute(k, attrs[k]); });
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+    function niceStep(max) {
+      var raw = max / 5, pow = Math.pow(10, Math.floor(Math.log10(raw || 1)));
+      var steps = [1, 2, 5, 10];
+      for (var i = 0; i < steps.length; i++) if (steps[i] * pow >= raw) return steps[i] * pow;
+      return 10 * pow;
+    }
+    function drawChart(gaPoints, exact) {
+      var svg = document.getElementById("chart");
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      var W = 640, H = 380, L = 56, Rm = 16, T = 16, B = 48;
+      var all = gaPoints.concat(exact || []);
+      var maxR = Math.max.apply(null, all.map(function (p) { return p.r; }).concat([1]));
+      var maxS = Math.max.apply(null, all.map(function (p) { return p.s; }).concat([1]));
+      var sx = niceStep(maxR), sy = niceStep(maxS);
+      var xMax = Math.ceil(maxR / sx) * sx, yMax = Math.ceil(maxS / sy) * sy;
+      function X(v) { return L + (v / xMax) * (W - L - Rm); }
+      function Y(v) { return H - B - (v / yMax) * (H - T - B); }
+      for (var x = 0; x <= xMax; x += sx) {
+        svg.appendChild(el("line", { x1: X(x), x2: X(x), y1: T, y2: H - B, stroke: "#e3e8e6", "stroke-width": 1 }));
+        svg.appendChild(el("text", { x: X(x), y: H - B + 18, "text-anchor": "middle", "font-size": 12, fill: "#56635f" }, String(x)));
+      }
+      for (var y = 0; y <= yMax; y += sy) {
+        svg.appendChild(el("line", { x1: L, x2: W - Rm, y1: Y(y), y2: Y(y), stroke: "#e3e8e6", "stroke-width": 1 }));
+        svg.appendChild(el("text", { x: L - 8, y: Y(y) + 4, "text-anchor": "end", "font-size": 12, fill: "#56635f" }, String(y)));
+      }
+      svg.appendChild(el("line", { x1: L, x2: W - Rm, y1: H - B, y2: H - B, stroke: "#16201e", "stroke-width": 1.5 }));
+      svg.appendChild(el("line", { x1: L, x2: L, y1: T, y2: H - B, stroke: "#16201e", "stroke-width": 1.5 }));
+      svg.appendChild(el("text", { x: (L + W - Rm) / 2, y: H - 8, "text-anchor": "middle", "font-size": 13, fill: "#a8431a", "font-weight": 700 }, "Risco total R (menor é melhor)"));
+      svg.appendChild(el("text", { x: 14, y: (T + H - B) / 2, "text-anchor": "middle", "font-size": 13, fill: "#1f5bb8", "font-weight": 700, transform: "rotate(-90 14 " + (T + H - B) / 2 + ")" }, "Satisfação total S"));
+      (exact || []).forEach(function (p) {
+        svg.appendChild(el("circle", { cx: X(p.r), cy: Y(p.s), r: 6, fill: "none", stroke: "#16201e", "stroke-width": 1.5 }));
+      });
+      gaPoints.forEach(function (p) {
+        svg.appendChild(el("circle", { cx: X(p.r), cy: Y(p.s), r: 3.5, fill: "#1f5bb8" }));
+      });
+    }
+
+    /* ---------- Formulário ---------- */
+    function readInt(id) { return Number(document.getElementById(id).value); }
+    function run() {
+      var err = document.getElementById("t-error");
+      var n = readInt("t-n"), iseed = readInt("t-iseed"), gseed = readInt("t-gseed");
+      var size = readInt("t-pop"), gens = readInt("t-gen"), mut = readInt("t-mut");
+      var bad = [];
+      if (!Number.isInteger(iseed) || iseed < 0) bad.push("a semente da instância precisa ser um inteiro ≥ 0");
+      if (!Number.isInteger(gseed) || gseed < 0) bad.push("a semente da execução precisa ser um inteiro ≥ 0");
+      if (!Number.isInteger(size) || size < 2 || size > 1000) bad.push("a população precisa ser um inteiro entre 2 e 1000");
+      if (!Number.isInteger(gens) || gens < 1 || gens > 2000) bad.push("as gerações precisam ser um inteiro entre 1 e 2000");
+      if (!(mut >= 0 && mut <= 100)) bad.push("a chance de mutação precisa estar entre 0 e 100");
+      if (bad.length) {
+        err.textContent = "Não foi possível rodar: " + bad.join("; ") + ".";
+        err.hidden = false;
+        return;
+      }
+      err.hidden = true;
+
+      var inst = generate(n, iseed);
+      var archive = runGA(inst, size, gens, mut / 100, gseed);
+      var ga = [];
+      archive.forEach(function (v) { ga.push({ s: v.pt.s, r: v.pt.r, h: v.pt.h, plan: v.plan }); });
+      ga.sort(function (a, b) { return a.s - b.s; });
+
+      var exact = n <= 20 ? exactFront(inst) : null;
+      var exactKeys = new Set((exact || []).map(function (p) { return p.s + "," + p.r; }));
+      var hits = ga.filter(function (p) { return exactKeys.has(p.s + "," + p.r); }).length;
+
+      document.getElementById("s-ga").textContent = ga.length;
+      if (exact) {
+        document.getElementById("s-exact").textContent = exact.length;
+        document.getElementById("s-hit").textContent = hits + " de " + exact.length;
+        document.getElementById("s-miss").textContent = ga.length - hits;
+        document.getElementById("s-verdict").textContent = hits === exact.length
+          ? "O GA encontrou a fronteira exata inteira nesta execução."
+          : "O GA encontrou " + hits + " dos " + exact.length + " pontos da fronteira exata (" + Math.round(100 * hits / exact.length) + "%) nesta execução.";
+      } else {
+        document.getElementById("s-exact").textContent = "sem gabarito";
+        document.getElementById("s-hit").textContent = "-";
+        document.getElementById("s-miss").textContent = "-";
+        document.getElementById("s-verdict").textContent = "Com n = " + n + " existem 2^" + n + " planos, e a força bruta não alcança. Só o GA responde, e não há como saber quanto falta para a fronteira exata.";
+      }
+      drawChart(ga, exact);
+
+      document.getElementById("inst-summary").textContent =
+        "Σ eᵢ = " + inst.e.reduce(function (a, b) { return a + b; }, 0) + " horas pedidas; C = " + inst.C + " horas disponíveis.";
+      var rowsHtml = "";
+      for (var i = 0; i < inst.n; i++) {
+        rowsHtml += "<tr><td>" + (i + 1) + "</td><td>" + inst.e[i] + "</td><td>" + inst.s[i] + "</td><td>" + inst.r[i] + "</td></tr>";
+      }
+      document.getElementById("inst-rows").innerHTML = rowsHtml;
+      var frontHtml = "";
+      ga.slice().reverse().forEach(function (p) {
+        var items = [];
+        p.plan.forEach(function (b, i) { if (b) items.push(i + 1); });
+        var ok = exact ? (exactKeys.has(p.s + "," + p.r) ? "sim" : "não") : "-";
+        frontHtml += "<tr><td>" + p.s + "</td><td>" + p.r + "</td><td>" + p.h + "</td><td>" +
+          (items.length ? items.join(", ") : "nenhum") + "</td><td>" + ok + "</td></tr>";
+      });
+      document.getElementById("front-rows").innerHTML = frontHtml;
+    }
+    document.getElementById("test-form").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      run();
+    });
+    run();
+  })();
+</script>
+
+</body>
+</html>

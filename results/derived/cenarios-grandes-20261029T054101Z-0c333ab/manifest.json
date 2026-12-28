@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "raw_folder": "results/raw/cenarios-grandes-20261029T054101Z-0c333ab",
+  "inputs": {
+    "results/raw/cenarios-grandes-20261029T054101Z-0c333ab/manifest.json": "e2813917be9cc525b1a44ae1377dee54777c27e7d19c2517c6bd6dbd638dc3ab",
+    "results/raw/cenarios-grandes-20261029T054101Z-0c333ab/config.json": "ea4c87467416f2d7915822a43ff9e825f1b99dc3cd6ad1cd89275eacaa129c52",
+    "results/raw/cenarios-grandes-20261029T054101Z-0c333ab/runs.csv": "75997bf235aec2d8717811cfd2986b9ec173dafe5e37ef674ad403f2400a3982",
+    "results/raw/cenarios-grandes-20261029T054101Z-0c333ab/fronts.jsonl": "c30068f66b351339d58a63b1182cc44c435d23a155cb9090c00cbf9a31c18713",
+    "results/raw/cenarios-grandes-20261029T054101Z-0c333ab/references.jsonl": "8075ec07ea798ef199c936d708cf3c032ac7e698aeb435aa5daade70a117d14f",
+    "instances/cenarios-horas30-grandes.jsonl": "698262633f83c2a8dd26605b2518e42fe58e2879cedd2809565138ab65c637d1",
+    "instances/cenarios-horas50-grandes.jsonl": "9aa12a235f85647f9c58449d9771750e0399199baec4c263a31b6519027096f8",
+    "instances/cenarios-horas70-grandes.jsonl": "b3b8a0c4a069451055b409d2cc31c978469a5c8b56d7a349382f91bce8308a47",
+    "instances/cenarios-ligacao1-grandes.jsonl": "b42c5b3af01de8d97592ba7bd74341ef0d81e24a7033150e605734d73e76f42a",
+    "instances/cenarios-ligacao4-grandes.jsonl": "a016736c41c60b0473b79ac6bf14292f5872f37ae1fde7fcea59d39470572525"
+  },
+  "git": {
+    "commit": "0c333ab67622f0279149ddea7c305d0f85cb134d",
+    "branch": "feat/issue-49-cenarios",
+    "dirty": false
+  },
+  "created_at": "2026-10-29T03:19:54.790165-03:00",
+  "outputs": {
+    "analysis.csv": "26fc9318e32828fad658e472ff229ed1ff18544ad259139b763b32827ecbc23d",
+    "summary.csv": "18aefe81394035f24315a922fa9ad226d7ac1de2773a4913d98a2a67295cbb22",
+    "summary.md": "3dc076a6abfb6a5c65de248a2a4c6b21a5b3e0ff8fb686f129ea03b0b2ef6692",
+    "paired.csv": "582348a235fb7767647d7291e179079f57de21b7644bfa68636c37d8bb0a7d43",
+    "references_summary.csv": "d10c3666c68cfc0170b7e33febd3d501c0b51beb751d7f381b3f429091ca7540",
+    "figures/cenarios.png": "fb0cebd6fc53ff31b7cf9903e4e8490f40f5040d5f83f5c7d9d124057de15630"
+  }
+}

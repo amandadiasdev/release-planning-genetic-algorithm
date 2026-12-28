@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "raw_folder": "results/raw/entrega-orcamento-pequenas-20261029T031958Z-fa7599b",
+  "inputs": {
+    "results/raw/entrega-orcamento-pequenas-20261029T031958Z-fa7599b/manifest.json": "22d046f02deb754ca4152ee1fbe63a3bfd262a12f346a76e4918404d7ba9dd8c",
+    "results/raw/entrega-orcamento-pequenas-20261029T031958Z-fa7599b/config.json": "d3b17c7dc6b919728c2708852c377f8d6caef2836c57bac0770a805f0b1dd80d",
+    "results/raw/entrega-orcamento-pequenas-20261029T031958Z-fa7599b/runs.csv": "5e70b14ca90bf8de889316cedc83516500537c72ad610b5ccc8632ab517cd33c",
+    "results/raw/entrega-orcamento-pequenas-20261029T031958Z-fa7599b/fronts.jsonl": "ea4e15da9e746f399a9189e5f0be17c0042a64dc1ce031e194a428042101ef1d",
+    "results/raw/entrega-orcamento-pequenas-20261029T031958Z-fa7599b/references.jsonl": "533909eac347a42a52588c062e5f6d7996612cd18802e4b79f6039ea10bdbac6",
+    "instances/entrega-pequenas.jsonl": "fc35cecae23b06ff6fd1217a9eb21335ddb47a45de954b73c044166ee9f93ab7"
+  },
+  "git": {
+    "commit": "fa7599bc079ced1767c59836a69bc9282a8db9fc",
+    "branch": "feat/issue-79-entrega-orcamento",
+    "dirty": false
+  },
+  "created_at": "2026-10-29T00:22:02.949214-03:00",
+  "outputs": {
+    "analysis.csv": "8bce47011755b05b43d25130a47219655a9db43d7904993fab3437ac46f47645",
+    "summary.csv": "7df84b4c7956ecf09af893ec2db8f988d04b7ba1a37ad6f8ff98fd7fb0bd9be4",
+    "summary.md": "fc7fb22bd0ee99887b87a34617e71ed5755fa9790eace434be182a95bd91e502",
+    "paired.csv": "582348a235fb7767647d7291e179079f57de21b7644bfa68636c37d8bb0a7d43"
+  }
+}

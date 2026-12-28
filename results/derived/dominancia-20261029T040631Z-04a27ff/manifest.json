@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "raw_folder": "results/raw/dominancia-20261029T040631Z-04a27ff",
+  "inputs": {
+    "results/raw/dominancia-20261029T040631Z-04a27ff/manifest.json": "d0902b9c8dac2c941f05de231f2d3e9163b8f53461d93437cfe80dcf75bafcca",
+    "results/raw/dominancia-20261029T040631Z-04a27ff/config.json": "537681e2bae62c69353e3086a29e40c475cada491d040e077c56e5f2e0e8b8af",
+    "results/raw/dominancia-20261029T040631Z-04a27ff/runs.csv": "7ff2319ba4c17554f5aeb8188771bda5a2742e88d2d89f9dff2cede34fc7b4df",
+    "results/raw/dominancia-20261029T040631Z-04a27ff/fronts.jsonl": "5194e4feb56e2568d7ba4b865882e68e19141a3ef0d9951a4ca3221a70fa7db8",
+    "results/raw/dominancia-20261029T040631Z-04a27ff/references.jsonl": "c5027e8f1f14e0228f4c36f8f9da89e050ad4241e8848206d67797f1a37e5b39",
+    "instances/base-pequenas.jsonl": "44e5d1adffb7e69c8b4f51f6f4bb7fe38be3468d656322b1351734d879c7987c"
+  },
+  "git": {
+    "commit": "04a27ffbad84a260eccebe711738c2bf15adec01",
+    "branch": "feat/issue-51-reproducao",
+    "dirty": false
+  },
+  "created_at": "2026-10-29T01:08:57.557920-03:00",
+  "outputs": {
+    "analysis.csv": "346436acfce55e15d1af0b8578d5893fbcdce829758926740c054f964c66f559",
+    "summary.csv": "72684c8cb478c8c0e58ac8cb826e296b24b567239522b8df574ec6ddc280f6ab",
+    "summary.md": "56e1e89f41a88f6413dbc48b2601331e7daf534b89d227e4b2a8306eeb7d183a",
+    "paired.csv": "582348a235fb7767647d7291e179079f57de21b7644bfa68636c37d8bb0a7d43"
+  }
+}

@@ -1,0 +1,927 @@
+/* Layout e componentes da interface, no estilo dos slides do grupo. */
+
+.page {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- Capa ---------- */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s4);
+  padding: var(--s5) 0 var(--s2);
+}
+
+.topbar .eyebrow {
+  margin: 0;
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  align-items: center;
+  min-height: 380px;
+  overflow: hidden;
+}
+
+.hero h1 {
+  font-size: clamp(44px, 7vw, 92px);
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(22px, 3vw, 34px);
+  color: var(--green);
+  margin: 6px 0 18px;
+}
+
+.hero-text > p:last-child {
+  max-width: 560px;
+  font-size: 18px;
+}
+
+.eyebrow.ink {
+  color: var(--ink);
+}
+
+.hero-art {
+  position: relative;
+  height: 380px;
+  display: flex;
+  justify-content: center;
+}
+
+.float-gene {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  animation: float 6s ease-in-out infinite;
+  animation-delay: var(--d);
+}
+
+.float-gene.off {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+}
+
+.float-gene.green {
+  background: var(--green);
+}
+.float-gene.violet {
+  background: var(--violet);
+}
+.float-gene.pink {
+  background: var(--pink);
+}
+.float-gene.orange {
+  background: var(--orange);
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-10px) rotate(8deg);
+  }
+}
+
+.theme-toggle {
+  flex: none;
+  margin-right: -16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.toggle-track {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--mint);
+  border: 1px solid var(--line);
+}
+
+.toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--green);
+  transition: transform 0.25s;
+}
+
+.toggle-track.dark .toggle-thumb {
+  transform: translateX(16px);
+  background: var(--violet);
+}
+
+/* ---------- Abas ---------- */
+.tabs {
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+  margin: 8px 0 24px;
+}
+
+.tab {
+  border: 0;
+  background: none;
+  padding: 12px 18px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+}
+
+.tab.active {
+  color: var(--ink);
+  border-bottom-color: var(--pink);
+}
+
+/* ---------- Execução ---------- */
+.execution {
+  display: grid;
+  grid-template-columns: 344px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.execution-side {
+  position: sticky;
+  top: 16px;
+}
+
+.execution-main {
+  display: grid;
+  /* A coluna pode ficar mais estreita que a tabela do plano escolhido, que rola
+     dentro do cartão em vez de alargar a página. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  min-width: 0;
+}
+
+.run-form {
+  display: grid;
+  gap: 12px;
+}
+
+.field {
+  display: grid;
+  /* Sem esticar as linhas: o campo sem dica fica alinhado ao vizinho com dica. */
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.field-label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.field-hint,
+.hint {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.field input:focus,
+.field select:focus,
+.button:focus-visible,
+.icon-button:focus-visible,
+.slider input:focus-visible,
+.theme-toggle:focus-visible,
+.tab:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
+}
+
+.button {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button.primary {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--on-green);
+}
+
+.button.wide {
+  width: 100%;
+  padding: 12px;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.error {
+  color: var(--pink-text);
+  font-weight: 600;
+}
+
+.empty {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.empty h2 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.run-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.run-header h2 {
+  font-size: 32px;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat {
+  min-width: 96px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--sand);
+  display: grid;
+}
+
+.stat.green {
+  background: var(--mint);
+}
+
+.stat.violet {
+  background: var(--lavender);
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.stat-value {
+  font-family: var(--serif);
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+/* Um texto, como o motivo da parada, não cabe no tamanho dos números. */
+.stat.text .stat-value {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.player {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: end;
+  gap: var(--s4) var(--s5);
+  padding: var(--s4) var(--s5);
+}
+
+.player-buttons {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.icon-button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  border-color: var(--green);
+}
+
+.play {
+  min-width: 118px;
+  height: 40px;
+}
+
+.slider {
+  display: grid;
+  gap: var(--s1);
+  font-size: 13px;
+}
+
+.slider-label {
+  white-space: nowrap;
+}
+
+.slider input {
+  width: 100%;
+  accent-color: var(--green);
+}
+
+.speed input {
+  accent-color: var(--violet);
+}
+
+.player-keys {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---------- Gráficos ---------- */
+.front-chart,
+.growth-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.axes text,
+.axis-label {
+  font-size: 11px;
+  fill: var(--muted);
+}
+
+.axis-title {
+  font-size: 12px;
+  fill: var(--muted);
+  font-weight: 600;
+}
+
+.grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.population-dot {
+  fill: var(--violet);
+  opacity: 0.75;
+  animation: born var(--born, 0.35s) ease-out;
+}
+
+/* Cada geração nova nasce no lugar da anterior (substituição geracional, Q21).
+   O quadro inicial é visível: se a animação parar, nenhum ponto some. */
+@keyframes born {
+  from {
+    opacity: 0.3;
+  }
+}
+
+.front-line {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 2;
+}
+
+.front-dot {
+  fill: var(--surface);
+  stroke: var(--green);
+  stroke-width: 1.8;
+  animation: born var(--born, 0.35s) ease-out; /* um plano novo entra no arquivo */
+}
+
+.population-dot:hover,
+.front-dot:hover {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.limit line {
+  stroke: var(--pink);
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+
+.limit text {
+  fill: var(--pink-text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.choice-ring {
+  fill: none;
+  stroke: var(--pink);
+  stroke-width: 3;
+  animation: pulse 1.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes pulse {
+  50% {
+    transform: scale(1.25);
+  }
+}
+
+.tooltip rect {
+  fill: var(--surface);
+  stroke: var(--line);
+}
+
+.tooltip text {
+  font-size: 12px;
+  fill: var(--ink);
+}
+
+.legend {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: -1px;
+}
+
+.swatch.population {
+  background: var(--violet);
+  opacity: 0.75;
+  transform: scale(0.7);
+}
+
+.swatch.front {
+  border: 2px solid var(--green);
+}
+
+.swatch.limit {
+  border: 3px solid var(--pink);
+}
+
+.growth-line {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 2;
+}
+
+.growth-now {
+  stroke: var(--violet);
+  stroke-dasharray: 3 3;
+}
+
+.growth-dot {
+  fill: var(--violet);
+}
+
+/* ---------- Cromossomos ---------- */
+.chromosomes {
+  display: grid;
+  gap: 6px;
+}
+
+.chromosome {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chromosome-id {
+  width: 28px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.genes {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.gene {
+  border-radius: 3px;
+  transition:
+    background 0.3s,
+    border-color 0.3s;
+}
+
+.gene.on {
+  background: var(--green);
+}
+
+.gene.off {
+  border: 1.5px solid var(--ink);
+  opacity: 0.55;
+}
+
+.choice-card .choice-pair {
+  font-family: var(--serif);
+  font-size: 24px;
+  margin: 0 0 10px;
+}
+
+/* ---------- Laço do GA ---------- */
+.loop {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  /* 146 px é o mínimo para "2 Cruzamento" caber em uma linha. */
+  grid-template-columns: repeat(auto-fit, minmax(146px, 1fr));
+  gap: 10px;
+}
+
+.loop-step {
+  border-radius: 12px;
+  padding: 12px;
+  background: var(--mint);
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+
+.loop-step:nth-child(2) {
+  background: var(--lavender);
+}
+.loop-step:nth-child(3) {
+  background: var(--rose);
+}
+.loop-step:nth-child(4) {
+  background: var(--sand);
+}
+
+.loop.playing .loop-step {
+  animation: step 2.5s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.5s);
+}
+
+@keyframes step {
+  0%,
+  30%,
+  100% {
+    transform: none;
+    box-shadow: none;
+  }
+  10% {
+    transform: translateY(-4px);
+    box-shadow: 0 0 0 2px var(--green);
+  }
+}
+
+.loop-step svg {
+  width: 100%;
+  height: 56px;
+}
+
+.loop-step h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 17px;
+  white-space: nowrap;
+  margin: 6px 0 4px;
+}
+
+.loop-step p {
+  font-size: 13px;
+  margin: 0;
+  color: var(--muted);
+}
+
+.step-number {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--green);
+  color: var(--on-green);
+  font: 700 12px var(--sans);
+  flex: none;
+}
+
+.mini-gene {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+
+.mini-gene.on {
+  fill: var(--green);
+  stroke: var(--green);
+}
+
+.mini-gene.flip {
+  fill: var(--pink);
+  stroke: var(--pink);
+}
+
+.mini-text {
+  font-size: 10px;
+  fill: var(--muted);
+}
+
+.mini-arrow,
+.mini-front {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 2;
+}
+
+.mini-cut {
+  stroke: var(--pink);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 2;
+}
+
+.mini-bar {
+  fill: var(--green);
+}
+
+.mini-bar.over {
+  fill: var(--pink);
+}
+
+/* ---------- Registro da execução (Q87) ---------- */
+/* Só cores do tema: o terminal acompanha o claro e o escuro (Q50). */
+.terminal {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--s2) var(--s3);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+
+.terminal-bar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--pink);
+}
+
+.terminal-bar i:nth-child(2) {
+  background: var(--orange);
+}
+
+.terminal-bar i:nth-child(3) {
+  background: var(--green);
+}
+
+.terminal-bar span {
+  margin-left: var(--s2);
+}
+
+.terminal-screen {
+  margin: 0;
+  padding: var(--s3);
+  max-height: 280px;
+  overflow: auto;
+  font: 12px/1.6 var(--mono);
+  color: var(--muted);
+}
+
+.terminal-screen:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: -2px;
+}
+
+/* Parâmetros e parada quebram a linha em vez de sumir à direita; as linhas
+   das gerações rolam para manter as colunas alinhadas. */
+.terminal-header,
+.terminal-stop {
+  white-space: pre-wrap;
+}
+
+.terminal-header {
+  color: var(--violet);
+}
+
+.terminal-screen .changed {
+  color: var(--green);
+  font-weight: 500;
+}
+
+.terminal-stop {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.terminal + .hint {
+  margin-top: var(--s2);
+}
+
+/* ---------- Resultados ---------- */
+.results {
+  display: grid;
+  gap: 18px;
+}
+
+.lede {
+  font-size: 18px;
+  max-width: 760px;
+  margin: 0;
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* Itens de grade não encolhem abaixo do conteúdo sem min-width: 0. */
+.figures figure,
+.results > * {
+  margin: 0;
+  min-width: 0;
+}
+
+.figures img {
+  width: 100%;
+  border-radius: 8px;
+  background: #fcfcfb;
+}
+
+figcaption {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.result-table h3 {
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+th {
+  font-size: 12px;
+  color: var(--violet);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ---------- Rodapé ---------- */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 40px 0 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.footer-mark {
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--pink);
+}
+
+/* ---------- Telas estreitas ---------- */
+@media (max-width: 980px) {
+  .execution {
+    grid-template-columns: 1fr;
+  }
+
+  .execution-side {
+    position: static;
+  }
+
+  .player {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .figures {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 0 16px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-art {
+    display: none;
+  }
+
+  .topbar {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+
+  .empty {
+    flex-direction: column;
+  }
+
+  /* Os SVG encolhem com a tela; sem isto, o texto dos eixos ficaria com 5 px. */
+  .front-chart .axes text,
+  .front-chart .limit text {
+    font-size: 18px;
+  }
+
+  .growth-chart .axis-label {
+    font-size: 16px;
+  }
+}
+
+/* Escada cinza tracejada atrás do arquivo verde. Ver Q63. */
+.reference-line {
+  fill: none;
+  stroke: #808080;
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+.swatch.reference {
+  background: transparent;
+  border-top: 2px dashed #808080;
+  border-radius: 0;
+}

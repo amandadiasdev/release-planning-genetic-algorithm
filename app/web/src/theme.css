@@ -1,0 +1,148 @@
+/* Tema da interface: as cores e fontes dos slides do grupo (Q49), em claro e
+   escuro, com texto de contraste 4,5:1 ou mais (Q50). */
+
+:root {
+  color-scheme: light;
+  --bg: #fbfaf5;
+  --surface: #ffffff;
+  --ink: #0f2318;
+  --muted: #4f5d54;
+  --line: #dddfd9;
+  --green: #1b6e45;
+  --on-green: #fbfaf5;
+  --violet: #3d2f86;
+  --pink: #d9406a;
+  --pink-text: #b52a55;
+  --orange: #e09a2b;
+  --glow: #dcd3f3;
+  --mint: #e3f1e6;
+  --lavender: #ece8f7;
+  --rose: #fbe4ea;
+  --sand: #f4eedd;
+  --shadow: 0 1px 2px rgba(15, 35, 24, 0.06);
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+  --mono: 'DM Mono', ui-monospace, monospace;
+  /* Escala única de espaços: 4, 8, 12, 16, 24, 32, 48 px. */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #0e1812;
+    --surface: #15221a;
+    --ink: #edf1ea;
+    --muted: #a2b0a6;
+    --line: #2a3a30;
+    --green: #4caf7d;
+    --on-green: #0e1812;
+    --violet: #a89cf2;
+    --pink: #f07599;
+    --pink-text: #f07599;
+    --orange: #f0b552;
+    --glow: #3a3366;
+    --mint: #1b3024;
+    --lavender: #231f3d;
+    --rose: #3a1f2a;
+    --sand: #2e291b;
+    --shadow: none;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0e1812;
+  --surface: #15221a;
+  --ink: #edf1ea;
+  --muted: #a2b0a6;
+  --line: #2a3a30;
+  --green: #4caf7d;
+  --on-green: #0e1812;
+  --violet: #a89cf2;
+  --pink: #f07599;
+  --pink-text: #f07599;
+  --orange: #f0b552;
+  --glow: #3a3366;
+  --mint: #1b3024;
+  --lavender: #231f3d;
+  --rose: #3a1f2a;
+  --sand: #2e291b;
+  --shadow: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 var(--sans);
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+.eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--violet);
+  margin: 0 0 8px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: var(--s5);
+  box-shadow: var(--shadow);
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+/* Texto só para leitores de tela. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

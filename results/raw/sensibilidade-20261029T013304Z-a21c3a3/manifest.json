@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "execution_id": "sensibilidade-20261029T013304Z-a21c3a3",
+  "status": "complete",
+  "command": "python -m knapsack_ga.experiment configs/sensibilidade.json",
+  "git": {
+    "commit": "a21c3a3d92e1b348af0d7800e308a60120ce9fe2",
+    "branch": "feat/issue-48-sensibilidade",
+    "dirty": false
+  },
+  "started_at": "2026-10-28T22:33:04-03:00",
+  "finished_at": "2026-10-28T22:47:38-03:00",
+  "duration_seconds": 873.9172385999991,
+  "environment": {
+    "python": "3.13.15",
+    "implementation": "CPython",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+    "cpu_count": 12,
+    "packages": {
+      "knapsack-ga": "0.1.0",
+      "matplotlib": "3.11.2"
+    },
+    "lock_sha256": "b1e8c3ec63d90a0cf4aaa56d63f5746ae951e042f3eb793949d6b22f48dd59fb"
+  },
+  "config": {
+    "file": "configs/sensibilidade.json",
+    "sha256": "b5b726168716b9afbfd6f1244453f047761555a2ae9a0f657b954b98d97bcf75"
+  },
+  "instance_sets": [
+    {
+      "name": "calibracao",
+      "file": "instances/calibracao.jsonl",
+      "sha256": "82a08df17c9e41fbe9feac467685c6c08c916fe7b95325d884db5021ceff0c88",
+      "instances": 9
+    }
+  ],
+  "seeds": {
+    "rule": "100 * semente_da_instancia + k (Q56)",
+    "per_instance": 10
+  },
+  "counts": {
+    "runs": 1620,
+    "references": 9
+  },
+  "outputs": {
+    "config.json": "b5b726168716b9afbfd6f1244453f047761555a2ae9a0f657b954b98d97bcf75",
+    "runs.csv": "508584f7bfeff028af63a2ac727b7eae5e0ac0886a8d74f029aaba211a2b27b5",
+    "fronts.jsonl": "5fee6af2a3c46ab16e7edc8f5704fef0392d186c6e37afaa11f0cad8827ef82a",
+    "references.jsonl": "16dbc4e90c5d216f37cc22eee02f9086902cd4a2bf64b6e47f1bd9017a5ffef7"
+  }
+}
